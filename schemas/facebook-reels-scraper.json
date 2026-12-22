@@ -1,0 +1,81 @@
+{
+  "title": "Facebook Reels Scraper",
+  "type": "object",
+  "schemaVersion": 1,
+  "description": "One row per reel: caption, exact plays, likes, comments, shares, date, MP4 and audio links, captions and transcript, sound and remix info. Add 🎬 Pages or reel links, set 🔢 Max reels per page, press Start. No login, no cookies.<br><br>⭐ Getting good results? <a href='https://console.apify.com/actors/bUzkNCLE8ClmsYSxU/info/reviews' target='_blank' rel='noopener'>Rate this Actor</a>: it takes 10 seconds and helps others find it.",
+  "properties": {
+    "startUrls": {
+      "title": "🎬 Pages or reel links",
+      "type": "array",
+      "editor": "requestListSources",
+      "description": "A page or profile (<code>https://www.facebook.com/natgeo</code>, or just <code>natgeo</code>) for its Reels tab, newest first; or single reels: reel, video, watch, share and fb.watch links.",
+      "prefill": [
+        {
+          "url": "https://www.facebook.com/natgeo"
+        },
+        {
+          "url": "https://www.facebook.com/reel/1557618349384047/"
+        }
+      ]
+    },
+    "resultsLimit": {
+      "title": "🔢 Max reels per page",
+      "type": "integer",
+      "editor": "number",
+      "minimum": 1,
+      "maximum": 1000000,
+      "unit": "reels",
+      "description": "Reels to read from each page, newest first, e.g. 100. Empty = every reel on the page's Reels tab. A reel link is always one reel.",
+      "prefill": 100
+    },
+    "onlyPostsNewerThan": {
+      "title": "📅 Reels newer than",
+      "type": "string",
+      "editor": "datepicker",
+      "dateType": "absoluteOrRelative",
+      "description": "Only reels posted after this date, e.g. 2026-09-01 or 30 days. The run stops reading a page at its first older reels. Empty = any date."
+    },
+    "captionText": {
+      "title": "🗒️ Add transcripts",
+      "type": "boolean",
+      "description": "Adds transcriptText: each reel's captions as plain text, when the reel has captions. Free.",
+      "default": true
+    },
+    "onlyPostsOlderThan": {
+      "title": "📅 Reels older than",
+      "type": "string",
+      "editor": "datepicker",
+      "dateType": "absoluteOrRelative",
+      "sectionCaption": "🎛️ Filters",
+      "sectionDescription": "Optional. Reels outside the dates are not charged.",
+      "description": "Only reels posted before this date, e.g. 2026-01-01 or 1 year. Empty = up to now."
+    },
+    "maxConcurrency": {
+      "title": "Concurrency",
+      "type": "integer",
+      "editor": "hidden",
+      "minimum": 1,
+      "maximum": 32,
+      "default": 16,
+      "description": "Calls at once (a Reels tab page's 10 post reads, the next pages' alongside)."
+    },
+    "residentialFallback": {
+      "title": "Residential fallback",
+      "type": "boolean",
+      "editor": "hidden",
+      "description": "Calls every datacenter IP refused are asked again on residential IPs.",
+      "default": true
+    },
+    "proxyConfiguration": {
+      "title": "Proxy",
+      "type": "object",
+      "editor": "proxy",
+      "sectionCaption": "⚙️ Advanced",
+      "description": "Leave as is: Apify Proxy datacenter IPs read every reel.",
+      "default": {
+        "useApifyProxy": true
+      }
+    }
+  },
+  "required": []
+}

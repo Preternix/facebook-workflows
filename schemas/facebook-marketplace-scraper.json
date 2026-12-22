@@ -1,0 +1,180 @@
+{
+  "title": "Facebook Marketplace Scraper",
+  "type": "object",
+  "schemaVersion": 1,
+  "description": "Marketplace search, category or item links, or a keyword + city: listings with price, photos, location, seller, description, condition and seller ratings, details included in one price. No login, no cookies.<br><br>⭐ Getting good results? <a href='https://console.apify.com/actors/cwxYAYwP1UsaBbY80/info/reviews' target='_blank' rel='noopener'>Rate this Actor</a>: it takes 10 seconds and helps others find it.",
+  "properties": {
+    "startUrls": {
+      "title": "🔗 Marketplace links",
+      "type": "array",
+      "editor": "requestListSources",
+      "description": "Search (facebook.com/marketplace/nyc/search/?query=bike), category or item links. Filters set on Facebook stay in the link.",
+      "prefill": [
+        {
+          "url": "https://www.facebook.com/marketplace/nyc/search/?query=bike"
+        }
+      ]
+    },
+    "searchKeyword": {
+      "title": "🔎 Search keyword",
+      "type": "string",
+      "editor": "textfield",
+      "sectionCaption": "Or search",
+      "description": "Used when no links are given."
+    },
+    "location": {
+      "title": "📍 Location",
+      "type": "string",
+      "editor": "textfield",
+      "description": "A Marketplace city as in its link (nyc, la, chicago, london, 108424279189115). Default nyc."
+    },
+    "minPrice": {
+      "title": "💲 Min price",
+      "type": "integer",
+      "editor": "number",
+      "minimum": 0,
+      "description": "Lowest price."
+    },
+    "maxPrice": {
+      "title": "💲 Max price",
+      "type": "integer",
+      "editor": "number",
+      "minimum": 0,
+      "description": "Highest price."
+    },
+    "daysSinceListed": {
+      "title": "🗓️ Listed in the last",
+      "type": "string",
+      "editor": "select",
+      "enumSuggestedValues": [
+        "",
+        "1",
+        "7",
+        "30"
+      ],
+      "enumTitles": [
+        "Any time",
+        "24 hours",
+        "7 days",
+        "30 days"
+      ],
+      "description": "Only listings this new."
+    },
+    "sortBy": {
+      "title": "↕️ Sort",
+      "type": "string",
+      "editor": "select",
+      "enumSuggestedValues": [
+        "",
+        "best_match",
+        "creation_time_descend",
+        "price_ascend",
+        "price_descend",
+        "distance_ascend"
+      ],
+      "enumTitles": [
+        "Facebook's order",
+        "Best match",
+        "Newest first",
+        "Price: low to high",
+        "Price: high to low",
+        "Distance: nearest"
+      ],
+      "description": "The search's order."
+    },
+    "condition": {
+      "title": "🧰 Condition",
+      "type": "array",
+      "editor": "select",
+      "items": {
+        "type": "string",
+        "enum": [
+          "new",
+          "used_like_new",
+          "used_good",
+          "used_fair"
+        ],
+        "enumTitles": [
+          "New",
+          "Used - like new",
+          "Used - good",
+          "Used - fair"
+        ]
+      },
+      "description": "Only these conditions."
+    },
+    "deliveryMethod": {
+      "title": "🚚 Delivery",
+      "type": "string",
+      "editor": "select",
+      "enumSuggestedValues": [
+        "",
+        "local_pickup",
+        "shipping"
+      ],
+      "enumTitles": [
+        "All",
+        "Local pick-up",
+        "Shipping"
+      ],
+      "description": "Only listings with this delivery."
+    },
+    "radiusKm": {
+      "title": "📏 Radius (km)",
+      "type": "integer",
+      "editor": "number",
+      "minimum": 1,
+      "description": "Search radius around the location (Facebook's default 65 km)."
+    },
+    "resultsLimit": {
+      "title": "✍️ Number of listings",
+      "type": "integer",
+      "editor": "number",
+      "minimum": 1,
+      "sectionCaption": "Results",
+      "description": "Listings per link. Empty: every listing the search lists.",
+      "prefill": 100
+    },
+    "includeListingDetails": {
+      "title": "🔍 Listing details (included)",
+      "type": "boolean",
+      "default": true,
+      "description": "Each listing's detail page: description, condition, attributes, coordinates, video link, seller join date, ratings and badge. Included in the price per listing. Switch off only for a faster run: the price stays the same."
+    },
+    "getAllListingPhotos": {
+      "title": "🖼️ All listing photos",
+      "type": "boolean",
+      "default": false,
+      "description": "Return up to 32 photos per listing (turns on details). Photo URLs over 2,048 bytes are omitted."
+    },
+    "maxConcurrency": {
+      "title": "Concurrency",
+      "type": "integer",
+      "editor": "number",
+      "minimum": 1,
+      "maximum": 32,
+      "default": 8,
+      "sectionCaption": "Advanced",
+      "description": "Calls at once."
+    },
+    "proxyConfiguration": {
+      "title": "Proxy",
+      "type": "object",
+      "editor": "proxy",
+      "sectionCaption": "Advanced",
+      "description": "Residential Apify Proxy (US unless you pick a country): Facebook shows groups and Marketplace to logged-out visitors on residential IPs only. Your own proxy URLs are used as they are.",
+      "default": {
+        "useApifyProxy": true,
+        "apifyProxyGroups": [
+          "RESIDENTIAL"
+        ]
+      },
+      "prefill": {
+        "useApifyProxy": true,
+        "apifyProxyGroups": [
+          "RESIDENTIAL"
+        ]
+      }
+    }
+  }
+}

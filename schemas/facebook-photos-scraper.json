@@ -1,0 +1,54 @@
+{
+  "title": "Facebook Photos Scraper",
+  "description": "Paste Facebook pages, albums or single photo links. Each page gives its photos newest first, each album only its own photos, with the full-size image, caption, likes, comments, shares and date.<br><br>⭐ Getting good results? <a href='https://console.apify.com/actors/7YYjZz1wXY35hAlbU/info/reviews' target='_blank' rel='noopener'>Rate this Actor</a>: it takes 10 seconds and helps others find it.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "startUrls": {
+      "title": "Facebook pages, albums or photo links",
+      "type": "array",
+      "description": "Page links (https://www.facebook.com/natgeo), page names (natgeo), profile.php?id= links, album links (media/set/?set=a.<id>), or single photo links (photo.php?fbid=...). Public pages only: no login is used.",
+      "editor": "requestListSources",
+      "prefill": [
+        {
+          "url": "https://www.facebook.com/natgeo"
+        },
+        {
+          "url": "https://www.facebook.com/NASA"
+        }
+      ]
+    },
+    "resultsLimit": {
+      "title": "Photos per page or album",
+      "type": "integer",
+      "description": "The most photos to return for each page (newest first) or album (in the album's order). You pay only for photos returned.",
+      "minimum": 1,
+      "prefill": 50,
+      "default": 50
+    },
+    "onlyPhotosNewerThan": {
+      "title": "Only photos newer than",
+      "type": "string",
+      "description": "Skip photos posted before this date: a date (2026-10-01) or a relative time (7 days, 2 weeks, 3 months, 1 year). Leave empty for all photos.",
+      "editor": "datepicker",
+      "dateType": "absoluteOrRelative"
+    },
+    "proxyConfiguration": {
+      "title": "Proxy",
+      "type": "object",
+      "description": "Apify Proxy; datacenter works for public pages. Leave as is.",
+      "editor": "proxy",
+      "default": {
+        "useApifyProxy": true
+      },
+      "sectionCaption": "Advanced"
+    },
+    "residentialFallback": {
+      "title": "Residential fallback",
+      "type": "boolean",
+      "description": "Ask a call again on residential proxy when every datacenter IP is refused.",
+      "default": true
+    }
+  },
+  "required": []
+}

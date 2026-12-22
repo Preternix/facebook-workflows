@@ -1,0 +1,161 @@
+{
+  "title": "Facebook Page Search",
+  "type": "object",
+  "schemaVersion": 1,
+  "description": "Type what businesses you want (hair salon, dentist, yoga studio) and where: get one row per Facebook page with its emails, phones, website, address, rating, hours and followers. No login, no cookies.<br><br>⭐ Getting good results? <a href='https://console.apify.com/actors/q64wXBSWg18xlGseT/info/reviews' target='_blank' rel='noopener'>Rate this Actor</a>: it takes 10 seconds and helps others find it.",
+  "properties": {
+    "keywords": {
+      "title": "🔎 Keywords",
+      "type": "array",
+      "editor": "stringList",
+      "description": "What the businesses are: <code>hair salon</code>, <code>dentist</code>, <code>yoga studio</code>, <code>real estate agent</code>. Each keyword is searched once per location. Provide keywords, direct Facebook pages, or both.",
+      "prefill": [
+        "hair salon",
+        "yoga studio"
+      ]
+    },
+    "startUrls": {
+      "title": "Facebook pages to enrich directly",
+      "type": "array",
+      "editor": "stringList",
+      "description": "Facebook page URLs, usernames or numeric page IDs. These pages use the same lead filters and deduplication as search results. Direct pages do not use keyword or location matching."
+    },
+    "locations": {
+      "title": "📍 Locations",
+      "type": "array",
+      "editor": "stringList",
+      "description": "Cities, regions or countries: <code>Chicago</code>, <code>Austin TX</code>, <code>London</code>. Empty: the keywords alone.",
+      "prefill": [
+        "Chicago"
+      ]
+    },
+    "maxResultsPerSearch": {
+      "title": "🔢 Maximum pages per search",
+      "type": "integer",
+      "editor": "number",
+      "minimum": 0,
+      "default": 50,
+      "prefill": 25,
+      "description": "Pages to return for each keyword and location pair. Use 0 or omit this field from API input to return all available matching pages."
+    },
+    "onlyWithEmail": {
+      "title": "✉️ Only pages with an email",
+      "type": "boolean",
+      "default": false,
+      "description": "Return only pages that list an email address. Pages without one are skipped and not charged."
+    },
+    "onlyWithPhone": {
+      "title": "Only pages with a phone number",
+      "type": "boolean",
+      "default": false,
+      "description": "Skip pages that do not list a phone number."
+    },
+    "onlyWithWebsite": {
+      "title": "Only pages with a website",
+      "type": "boolean",
+      "default": false,
+      "description": "Skip pages that do not list a website. Cannot be combined with Only pages without a website."
+    },
+    "withoutWebsiteOnly": {
+      "title": "Only pages without a website",
+      "type": "boolean",
+      "default": false,
+      "description": "Find businesses whose Facebook page does not list a website. Pages with unreadable contact information are skipped."
+    },
+    "minFollowers": {
+      "title": "Minimum followers",
+      "type": "integer",
+      "editor": "number",
+      "minimum": 0,
+      "description": "Keep pages with at least this many followers. Pages with an unknown count are skipped."
+    },
+    "maxFollowers": {
+      "title": "Maximum followers",
+      "type": "integer",
+      "editor": "number",
+      "minimum": 0,
+      "description": "Keep pages with at most this many followers. Pages with an unknown count are skipped."
+    },
+    "verifiedOnly": {
+      "title": "Only verified pages",
+      "type": "boolean",
+      "default": false,
+      "description": "Keep pages with a Facebook verification badge."
+    },
+    "adsStatus": {
+      "title": "Facebook ads status",
+      "type": "string",
+      "editor": "select",
+      "enum": [
+        "any",
+        "running",
+        "notRunning"
+      ],
+      "enumTitles": [
+        "Any",
+        "Running ads",
+        "Not running ads"
+      ],
+      "default": "any",
+      "description": "When filtering by ads status, skip pages whose status is unknown."
+    },
+    "minRatingPercent": {
+      "title": "Minimum rating percent",
+      "type": "integer",
+      "editor": "number",
+      "minimum": 0,
+      "maximum": 100,
+      "description": "Keep pages at or above this rating. Star ratings are converted from a scale of five. Unrated pages are skipped."
+    },
+    "excludePageIds": {
+      "title": "Facebook pages to exclude",
+      "type": "array",
+      "editor": "stringList",
+      "description": "Page IDs, usernames or page URLs to skip. A matching link is skipped before reading; other aliases are matched when the page ID or username is known."
+    },
+    "onlyNewPages": {
+      "title": "Only new pages across runs",
+      "type": "boolean",
+      "default": false,
+      "description": "Track saved pages in a named store and skip them on later runs using the same store. The first run establishes the baseline."
+    },
+    "monitoringStore": {
+      "title": "Monitoring store name",
+      "type": "string",
+      "editor": "textfield",
+      "default": "facebook-page-search-monitor",
+      "description": "With Only new pages enabled, give each independent monitor a different store name. Run each monitor one at a time."
+    },
+    "countryCode": {
+      "title": "Google country",
+      "type": "string",
+      "editor": "textfield",
+      "default": "us",
+      "sectionCaption": "Advanced",
+      "description": "Two-letter country of the Google search that finds the pages (gl), e.g. us, gb, de."
+    },
+    "languageCode": {
+      "title": "Google language",
+      "type": "string",
+      "editor": "textfield",
+      "default": "en",
+      "description": "Two-letter language of the Google search (hl), e.g. en, de, fr."
+    },
+    "proxyConfiguration": {
+      "title": "Proxy",
+      "type": "object",
+      "editor": "proxy",
+      "sectionCaption": "Advanced",
+      "description": "Apify Proxy datacenter IPs by default: they find each page and read its header. Google is always searched on Apify datacenter IPs.",
+      "default": {
+        "useApifyProxy": true
+      }
+    },
+    "residentialFallback": {
+      "title": "Use residential IPs where Facebook needs them",
+      "type": "boolean",
+      "description": "On: pages are read on datacenter IPs first, and residential IPs are used only where Facebook refuses every datacenter IP. Off: datacenter only (Facebook may refuse a few more pages).",
+      "default": true
+    }
+  }
+}

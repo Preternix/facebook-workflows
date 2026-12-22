@@ -1,0 +1,189 @@
+{
+  "name": "Facebook Group Leads to a CRM Webhook",
+  "nodes": [
+    {
+      "id": "7f3b2c10-5e8d-4a96-b1c4-030000000001",
+      "name": "Schedule",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        100
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 */6 * * *"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "7f3b2c10-5e8d-4a96-b1c4-030000000002",
+      "name": "Run Manually",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        300
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "7f3b2c10-5e8d-4a96-b1c4-030000000003",
+      "name": "Run Groups Scraper",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        440,
+        200
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/deepmine~facebook-groups-scraper/run-sync-get-dataset-items?timeout=240&maxTotalChargeUsd=0.10&clean=true&limit=50",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer YOUR_APIFY_TOKEN"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"startUrls\": [\n    {\n      \"url\": \"https://www.facebook.com/groups/pythondevelopers\"\n    }\n  ],\n  \"resultsLimit\": 50,\n  \"viewOption\": \"CHRONOLOGICAL\",\n  \"onlyPostsNewerThan\": \"1 day\"\n}",
+        "options": {
+          "timeout": 300000,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "executeOnce": true
+    },
+    {
+      "id": "7f3b2c10-5e8d-4a96-b1c4-030000000004",
+      "name": "Match Lead Posts",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        660,
+        200
+      ],
+      "parameters": {
+        "jsCode": "const text = (value) => typeof value === 'string' ? value.trim() : '';\nconst count = (value) => Number.isFinite(value) ? value : null;\nfunction facebookUrl(value) {\n  const url = text(value);\n  return /^https:\\/\\/(?:www\\.|m\\.|web\\.)?facebook\\.com\\/\\S+$/.test(url) ? url.replace(/^https:\\/\\/(?:m|web)\\./, 'https://www.') : '';\n}\nfunction datasetRows() {\n  const rows = $input.first().json.body;\n  if (!Array.isArray(rows)) throw new Error('Expected an Apify dataset array.');\n  return rows.filter((row) => row && typeof row === 'object');\n}\nfunction forget(store, days) {\n  const now = Date.now();\n  for (const [key, at] of Object.entries(store)) if (now - at > days * 86400000) delete store[key];\n}\n// A post is a lead when it asks for help (ASKING) about something you offer (TOPICS). Leave TOPICS empty to match any ask.\nconst ASKING = ['looking for', 'can anyone recommend', 'any recommendations', 'recommend a', 'need help with', 'need someone', 'hiring', 'who can'];\nconst TOPICS = ['developer', 'website', 'django', 'automation', 'freelancer'];\nconst KEEP_DAYS = 30;\nconst state = $getWorkflowStaticData('global');\nstate.sent ??= {};\nforget(state.sent, KEEP_DAYS);\nconst out = [];\nfor (const row of datasetRows()) {\n  const url = facebookUrl(row.url);\n  const body = text(row.text);\n  const key = text(row.postId) || url;\n  if (!url || !body || !key || Object.hasOwn(state.sent, key) || out.some((item) => item.json.leadKey === key)) continue;\n  const lower = body.toLowerCase();\n  const asks = ASKING.filter((phrase) => lower.includes(phrase));\n  const topics = TOPICS.filter((word) => lower.includes(word));\n  if (!asks.length || (TOPICS.length && !topics.length)) continue;\n  // Company and post data only: names and links the post shows publicly, no emails or phone numbers.\n  out.push({ json: {\n    leadKey: key,\n    idempotencyKey: 'facebook-group:' + key,\n    source: 'facebook-group',\n    postUrl: url,\n    group: text(row.groupName),\n    author: text(row.userName),\n    authorUrl: facebookUrl(row.userProfileUrl),\n    postedAt: text(row.time),\n    text: body.slice(0, 1500),\n    matched: [...asks, ...topics],\n  } });\n}\nreturn out;"
+      }
+    },
+    {
+      "id": "7f3b2c10-5e8d-4a96-b1c4-030000000005",
+      "name": "Send to CRM Webhook",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        880,
+        200
+      ],
+      "parameters": {
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "method": "POST",
+        "url": "https://example.invalid/incoming-facebook-leads",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json) }}",
+        "options": {
+          "timeout": 30000,
+          "batching": {
+            "batch": {
+              "batchSize": 1,
+              "batchInterval": 250
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "7f3b2c10-5e8d-4a96-b1c4-030000000006",
+      "name": "Remember Sent Leads",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1100,
+        200
+      ],
+      "parameters": {
+        "jsCode": "const state = $getWorkflowStaticData('global');\nstate.sent ??= {};\nconst leads = $('Match Lead Posts').all();\nif ($input.all().length !== leads.length) throw new Error('The CRM webhook did not confirm every lead.');\nfor (const item of leads) state.sent[item.json.leadKey] = Date.now();\nreturn [{ json: { sent: leads.length } }];"
+      }
+    }
+  ],
+  "connections": {
+    "Run Groups Scraper": {
+      "main": [
+        [
+          {
+            "node": "Match Lead Posts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Match Lead Posts": {
+      "main": [
+        [
+          {
+            "node": "Send to CRM Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send to CRM Webhook": {
+      "main": [
+        [
+          {
+            "node": "Remember Sent Leads",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Schedule": {
+      "main": [
+        [
+          {
+            "node": "Run Groups Scraper",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run Manually": {
+      "main": [
+        [
+          {
+            "node": "Run Groups Scraper",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "UTC",
+    "executionTimeout": 600
+  },
+  "active": false
+}

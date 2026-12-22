@@ -1,0 +1,178 @@
+{
+  "name": "Facebook Marketplace Deal Radar to Telegram",
+  "nodes": [
+    {
+      "id": "7f3b2c10-5e8d-4a96-b1c4-020000000001",
+      "name": "Schedule",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        100
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 * * * *"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "7f3b2c10-5e8d-4a96-b1c4-020000000002",
+      "name": "Run Manually",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        300
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "7f3b2c10-5e8d-4a96-b1c4-020000000003",
+      "name": "Run Marketplace Scraper",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        440,
+        200
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/deepmine~facebook-marketplace-scraper/run-sync-get-dataset-items?timeout=240&maxTotalChargeUsd=0.10&clean=true&limit=40",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer YOUR_APIFY_TOKEN"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"searchKeyword\": \"road bike\",\n  \"location\": \"Austin, TX\",\n  \"maxPrice\": 800,\n  \"daysSinceListed\": \"1\",\n  \"sortBy\": \"creation_time_descend\",\n  \"resultsLimit\": 40,\n  \"includeListingDetails\": false\n}",
+        "options": {
+          "timeout": 300000,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "executeOnce": true
+    },
+    {
+      "id": "7f3b2c10-5e8d-4a96-b1c4-020000000004",
+      "name": "Find New Deals",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        660,
+        200
+      ],
+      "parameters": {
+        "jsCode": "const text = (value) => typeof value === 'string' ? value.trim() : '';\nconst count = (value) => Number.isFinite(value) ? value : null;\nfunction facebookUrl(value) {\n  const url = text(value);\n  return /^https:\\/\\/(?:www\\.|m\\.|web\\.)?facebook\\.com\\/\\S+$/.test(url) ? url.replace(/^https:\\/\\/(?:m|web)\\./, 'https://www.') : '';\n}\nfunction datasetRows() {\n  const rows = $input.first().json.body;\n  if (!Array.isArray(rows)) throw new Error('Expected an Apify dataset array.');\n  return rows.filter((row) => row && typeof row === 'object');\n}\nfunction forget(store, days) {\n  const now = Date.now();\n  for (const [key, at] of Object.entries(store)) if (now - at > days * 86400000) delete store[key];\n}\nconst MAX_PRICE = 800;\nconst MAX_MESSAGES = 10;\nconst KEEP_DAYS = 14;\nconst state = $getWorkflowStaticData('global');\nstate.sent ??= {};\nforget(state.sent, KEEP_DAYS);\nconst out = [];\nfor (const row of datasetRows()) {\n  const id = text(row.id);\n  const price = count(row.priceAmount);\n  const url = facebookUrl(row.listingUrl);\n  if (!/^\\d+$/.test(id) || !url || price === null || price > MAX_PRICE || row.isSold === true) continue;\n  if (Object.hasOwn(state.sent, id) || out.some((item) => item.json.id === id)) continue;\n  const where = text(row.locationText);\n  out.push({ json: {\n    id,\n    text: [text(row.listingTitle) || 'Listing', (text(row.priceFormatted) || String(price)) + (where ? ' in ' + where : ''), url].join('\\n'),\n  } });\n  if (out.length === MAX_MESSAGES) break;\n}\nreturn out;"
+      }
+    },
+    {
+      "id": "7f3b2c10-5e8d-4a96-b1c4-020000000005",
+      "name": "Send Telegram Message",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        880,
+        200
+      ],
+      "parameters": {
+        "chatId": "REPLACE_WITH_TELEGRAM_CHAT_ID",
+        "text": "={{ $json.text }}",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      }
+    },
+    {
+      "id": "7f3b2c10-5e8d-4a96-b1c4-020000000006",
+      "name": "Remember Sent Listings",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1100,
+        200
+      ],
+      "parameters": {
+        "jsCode": "const state = $getWorkflowStaticData('global');\nstate.sent ??= {};\nconst deals = $('Find New Deals').all();\nconst sent = $input.all();\nif (sent.length !== deals.length) throw new Error('Telegram did not confirm every message.');\nsent.forEach((item, index) => {\n  if (!item.json?.message_id && !item.json?.result?.message_id) throw new Error('Telegram did not confirm listing ' + deals[index].json.id + '.');\n});\nfor (const item of deals) state.sent[item.json.id] = Date.now();\nreturn [{ json: { sent: deals.length } }];"
+      }
+    }
+  ],
+  "connections": {
+    "Run Marketplace Scraper": {
+      "main": [
+        [
+          {
+            "node": "Find New Deals",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Find New Deals": {
+      "main": [
+        [
+          {
+            "node": "Send Telegram Message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send Telegram Message": {
+      "main": [
+        [
+          {
+            "node": "Remember Sent Listings",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Schedule": {
+      "main": [
+        [
+          {
+            "node": "Run Marketplace Scraper",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run Manually": {
+      "main": [
+        [
+          {
+            "node": "Run Marketplace Scraper",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "UTC",
+    "executionTimeout": 600
+  },
+  "active": false
+}

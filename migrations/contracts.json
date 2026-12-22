@@ -1,0 +1,139 @@
+{
+  "note": "For each Preternix Facebook Actor: its input schema, its prices, and per other Actor the field names of that Actor's input it reads that are not on its own form (dropIn), so that Actor's saved JSON runs unchanged. refusedAtZero lists the other Actor's options that stop a run before anything is read or charged, notRead the ones that are dropped with a note in the run log, and noEffect the ones that are accepted but change nothing. The tests check every guide example against this file.",
+  "checked": "2026-12-21",
+  "actors": {
+    "deepmine/facebook-posts-scraper": {
+      "title": "Facebook Posts Scraper",
+      "schema": "../schemas/facebook-posts-scraper.json",
+      "chargedPer": "Post",
+      "prices": {"Free": 0.69, "Bronze": 0.69, "Silver": 0.59, "Gold": 0.49, "Platinum": 0.49, "Diamond": 0.49},
+      "addOns": {"comment": {"Free": 0.15, "Bronze": 0.15, "Silver": 0.13, "Gold": 0.12}},
+      "dropIn": {
+        "apify/facebook-posts-scraper": [],
+        "scraper_one/facebook-posts-search": ["endDate", "location", "maxItems", "maxResults", "query", "resultsCount", "searchType", "startDate"]
+      },
+      "refusedAtZero": {
+        "apify/facebook-posts-scraper": [],
+        "scraper_one/facebook-posts-search": []
+      },
+      "notRead": {
+        "apify/facebook-posts-scraper": [],
+        "scraper_one/facebook-posts-search": []
+      }
+    },
+    "deepmine/facebook-posts-search": {
+      "title": "Facebook Posts Search",
+      "schema": "../schemas/facebook-posts-search.json",
+      "chargedPer": "Post",
+      "prices": {"Free": 1.49, "Bronze": 1.49, "Silver": 1.19, "Gold": 0.79, "Platinum": 0.79, "Diamond": 0.79},
+      "addOns": {"comment": {"Free": 0.15, "Bronze": 0.15, "Silver": 0.13, "Gold": 0.12}}
+    },
+    "deepmine/facebook-comments-scraper": {
+      "title": "Facebook Comments Scraper",
+      "schema": "../schemas/facebook-comments-scraper.json",
+      "chargedPer": "Comment",
+      "prices": {"Free": 0.15, "Bronze": 0.15, "Silver": 0.13, "Gold": 0.12, "Platinum": 0.12, "Diamond": 0.12},
+      "dropIn": {
+        "apify/facebook-comments-scraper": []
+      },
+      "refusedAtZero": {"apify/facebook-comments-scraper": []},
+      "notRead": {"apify/facebook-comments-scraper": []}
+    },
+    "deepmine/facebook-pages-scraper": {
+      "title": "Facebook Pages Scraper",
+      "schema": "../schemas/facebook-pages-scraper.json",
+      "chargedPer": "Page",
+      "prices": {"Free": 0.89, "Bronze": 0.89, "Silver": 0.79, "Gold": 0.65, "Platinum": 0.65, "Diamond": 0.65},
+      "dropIn": {
+        "apify/facebook-pages-scraper": []
+      },
+      "refusedAtZero": {"apify/facebook-pages-scraper": []},
+      "notRead": {"apify/facebook-pages-scraper": []}
+    },
+    "deepmine/facebook-groups-scraper": {
+      "title": "Facebook Groups Scraper",
+      "schema": "../schemas/facebook-groups-scraper.json",
+      "chargedPer": "Group post",
+      "prices": {"Free": 0.42, "Bronze": 0.42, "Silver": 0.35, "Gold": 0.22, "Platinum": 0.22, "Diamond": 0.22},
+      "dropIn": {
+        "apify/facebook-groups-scraper": [],
+        "memo23/facebook-public-group-posts-scraper": ["excludeKeywords", "fetchAllComments", "includeCommentReplies", "includeKeywords", "maxItems", "maxPosts", "onlyPostsNewerThanHours", "postsNewerThan", "postsNewerThanDays", "postsNewerThanHours", "postsOlderThan", "proxy", "sortingOrder"]
+      },
+      "refusedAtZero": {
+        "apify/facebook-groups-scraper": [],
+        "memo23/facebook-public-group-posts-scraper": []
+      },
+      "notRead": {
+        "apify/facebook-groups-scraper": [],
+        "memo23/facebook-public-group-posts-scraper": ["compact", "descriptionMaxLength", "enrichMarketplaceListings", "excludeEmptyFields", "extractMembersOnly", "includeGroupDescription", "includeTopComment", "maxRequestRetries", "minConcurrency", "monitoringMode", "onlyNewPosts", "postsPerRequest", "proxyCountry", "resumeCursor", "search", "searchKeywordByYear", "url"]
+      }
+    },
+    "deepmine/facebook-marketplace-scraper": {
+      "title": "Facebook Marketplace Scraper",
+      "schema": "../schemas/facebook-marketplace-scraper.json",
+      "chargedPer": "Listing",
+      "prices": {"Free": 0.29, "Bronze": 0.29, "Silver": 0.29, "Gold": 0.29, "Platinum": 0.29, "Diamond": 0.29},
+      "dropIn": {
+        "apify/facebook-marketplace-scraper": [],
+        "curious_coder/facebook-marketplace": ["availability", "getListingDetails", "maxPagesPerUrl", "proxy", "untilDate", "urls"]
+      },
+      "refusedAtZero": {
+        "apify/facebook-marketplace-scraper": [],
+        "curious_coder/facebook-marketplace": ["cookies"]
+      },
+      "notRead": {
+        "apify/facebook-marketplace-scraper": [],
+        "curious_coder/facebook-marketplace": ["cacheStorageId", "onlyNewListings", "strictFiltering"]
+      },
+      "noEffect": {
+        "curious_coder/facebook-marketplace": ["latitude", "longitude"]
+      }
+    },
+    "deepmine/facebook-reels-scraper": {
+      "title": "Facebook Reels Scraper",
+      "schema": "../schemas/facebook-reels-scraper.json",
+      "chargedPer": "Reel",
+      "prices": {"Free": 1.19, "Bronze": 1.19, "Silver": 0.95, "Gold": 0.79, "Platinum": 0.79, "Diamond": 0.79},
+      "dropIn": {
+        "apify/facebook-reels-scraper": []
+      },
+      "refusedAtZero": {"apify/facebook-reels-scraper": []},
+      "notRead": {"apify/facebook-reels-scraper": []}
+    },
+    "deepmine/facebook-photos-scraper": {
+      "title": "Facebook Photos Scraper",
+      "schema": "../schemas/facebook-photos-scraper.json",
+      "chargedPer": "Photo",
+      "prices": {"Free": 0.29, "Bronze": 0.29, "Silver": 0.25, "Gold": 0.19, "Platinum": 0.19, "Diamond": 0.19},
+      "dropIn": {
+        "apify/facebook-photos-scraper": []
+      },
+      "refusedAtZero": {"apify/facebook-photos-scraper": []},
+      "notRead": {"apify/facebook-photos-scraper": []}
+    },
+    "deepmine/facebook-page-search": {
+      "title": "Facebook Page Search",
+      "schema": "../schemas/facebook-page-search.json",
+      "chargedPer": "Page",
+      "prices": {"Free": 1.29, "Bronze": 1.29, "Silver": 1.09, "Gold": 0.99, "Platinum": 0.99, "Diamond": 0.99}
+    },
+    "deepmine/facebook-video-downloader": {
+      "title": "Facebook Video Downloader",
+      "schema": "../schemas/facebook-video-downloader.json",
+      "chargedPer": "Video",
+      "prices": {"Free": 2.49, "Bronze": 2.49, "Silver": 1.99, "Gold": 1.49, "Platinum": 1.49, "Diamond": 1.49}
+    }
+  },
+  "otherActors": {
+    "apify/facebook-posts-scraper": {"post": {"Free": 5.00, "Bronze": 4.00, "Silver": 2.50, "Gold": 2.00}, "dateFilter": {"Free": 2.00, "Bronze": 1.00, "Silver": 0.80, "Gold": 0.60}, "start": 0.001},
+    "apify/facebook-comments-scraper": {"comment": {"Free": 2.50, "Bronze": 2.00, "Silver": 1.70, "Gold": 1.40}, "dateFilter": {"Free": 2.00, "Bronze": 1.00, "Silver": 0.80, "Gold": 0.70}, "start": 0.001},
+    "apify/facebook-pages-scraper": {"page": {"Free": 12.00, "Bronze": 8.20, "Silver": 6.50, "Gold": 5.40}},
+    "apify/facebook-groups-scraper": {"post": {"Free": 5.00, "Bronze": 4.00, "Silver": 3.30, "Gold": 2.60}, "dateFilter": {"Free": 2.00, "Bronze": 1.00, "Silver": 0.80, "Gold": 0.70}, "start": 0.001},
+    "memo23/facebook-public-group-posts-scraper": {"post": {"Free": 1.50, "Bronze": 1.50, "Silver": 1.425, "Gold": 1.35}, "startPerGb": 0.008, "additionalData": 1.00},
+    "apify/facebook-marketplace-scraper": {"listing": {"Free": 6.20, "Bronze": 5.00, "Silver": 3.80, "Gold": 2.60}, "details": {"Free": 6.20, "Bronze": 5.00, "Silver": 3.80, "Gold": 2.60}},
+    "curious_coder/facebook-marketplace": {"listing": 0.50, "details": 1.00, "startPerGb": 0.00005},
+    "apify/facebook-reels-scraper": {"reel": {"Free": 5.00, "Bronze": 5.00, "Silver": 4.09, "Gold": 3.16}},
+    "apify/facebook-photos-scraper": {"photo": {"Free": 3.00, "Bronze": 2.00, "Silver": 1.60, "Gold": 1.10}, "start": 0.001},
+    "scraper_one/facebook-posts-search": {"result": {"Free": 5.00, "Bronze": 3.50, "Silver": 3.00, "Gold": 2.00}, "init": 0.00005}
+  }
+}

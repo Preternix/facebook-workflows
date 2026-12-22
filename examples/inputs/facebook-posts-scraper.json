@@ -1,0 +1,9 @@
+{
+  "startUrls": [
+    {
+      "url": "https://www.facebook.com/humansofnewyork"
+    }
+  ],
+  "resultsLimit": 10,
+  "onlyPostsNewerThan": "14 days"
+}

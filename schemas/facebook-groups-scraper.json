@@ -1,0 +1,136 @@
+{
+  "title": "Facebook Groups Scraper",
+  "type": "object",
+  "schemaVersion": 1,
+  "description": "Paste public Facebook group links and get every post with author, text, photos, links, reactions by type, comments and shares counts. No login, no cookies.<br><br>⭐ Getting good results? <a href='https://console.apify.com/actors/VkcjXfEaetOk3ym3S/info/reviews' target='_blank' rel='noopener'>Rate this Actor</a>: it takes 10 seconds and helps others find it.",
+  "properties": {
+    "startUrls": {
+      "title": "👥 Facebook group links",
+      "type": "array",
+      "editor": "requestListSources",
+      "description": "Public groups: facebook.com/groups/<name or id>. A group post link reads its group. Private groups can't be read logged out.",
+      "prefill": [
+        {
+          "url": "https://www.facebook.com/groups/pythondevelopers"
+        }
+      ]
+    },
+    "resultsLimit": {
+      "title": "✍️ Number of posts",
+      "type": "integer",
+      "editor": "number",
+      "minimum": 1,
+      "description": "Posts per group. Empty: every post the group's feed lists.",
+      "prefill": 100
+    },
+    "viewOption": {
+      "title": "📜 Sorting order",
+      "type": "string",
+      "editor": "select",
+      "enum": [
+        "CHRONOLOGICAL",
+        "RECENT_ACTIVITY",
+        "TOP_POSTS",
+        "CHRONOLOGICAL_LISTINGS"
+      ],
+      "enumTitles": [
+        "New posts",
+        "Newest activity",
+        "Most relevant",
+        "Buy/sell items"
+      ],
+      "default": "CHRONOLOGICAL",
+      "description": "The group feed's order. 'Posts newer than' works best with New posts."
+    },
+    "onlyPostsNewerThan": {
+      "title": "🗓️ Posts newer than",
+      "type": "string",
+      "editor": "datepicker",
+      "dateType": "absoluteOrRelative",
+      "description": "Only posts from this date on (or relative: '7 days')."
+    },
+    "onlyPostsOlderThan": {
+      "title": "🗓️ Posts older than",
+      "type": "string",
+      "editor": "datepicker",
+      "dateType": "absoluteOrRelative",
+      "description": "Only posts up to this date (with 'newer than': a date window)."
+    },
+    "includeComments": {
+      "title": "💬 Get each post's comments",
+      "type": "boolean",
+      "description": "Also get each post's comments, into a separate Comments dataset (the run's summary links it). Comments are included in the post price.",
+      "default": false,
+      "sectionCaption": "Comments (optional, paid per comment)",
+      "sectionDescription": "Off by default. Turn on 'Get each post's comments' to also get the comments. They are included in the post price. The other settings here are used only then."
+    },
+    "maxCommentsPerPost": {
+      "title": "Comments per post",
+      "type": "integer",
+      "description": "Up to this many comments of each post (with 'Get each post's comments' on).",
+      "editor": "number",
+      "minimum": 1,
+      "default": 20
+    },
+    "commentsSortOrder": {
+      "title": "Comments order",
+      "type": "string",
+      "description": "Facebook's own comment orders.",
+      "editor": "select",
+      "enum": [
+        "RANKED_UNFILTERED",
+        "RANKED_THREADED",
+        "RECENT_ACTIVITY"
+      ],
+      "enumTitles": [
+        "All comments",
+        "Most relevant",
+        "Newest first"
+      ],
+      "default": "RANKED_UNFILTERED"
+    },
+    "includeNestedComments": {
+      "title": "Include replies",
+      "type": "boolean",
+      "description": "Replies to comments (up to 3 levels), each as its own row with the comment it answers.",
+      "default": false
+    },
+    "onlyCommentsNewerThan": {
+      "title": "Comments newer than",
+      "type": "string",
+      "description": "Only comments written after this date (comments are then read newest first).",
+      "editor": "datepicker",
+      "dateType": "absoluteOrRelative"
+    },
+    "maxConcurrency": {
+      "title": "Concurrency",
+      "type": "integer",
+      "editor": "number",
+      "minimum": 1,
+      "maximum": 32,
+      "default": 8,
+      "sectionCaption": "Advanced",
+      "description": "Calls at once."
+    },
+    "proxyConfiguration": {
+      "title": "Proxy",
+      "type": "object",
+      "editor": "proxy",
+      "sectionCaption": "Advanced",
+      "description": "Residential Apify Proxy (US unless you pick a country): Facebook shows groups and Marketplace to logged-out visitors on residential IPs only. Your own proxy URLs are used as they are.",
+      "default": {
+        "useApifyProxy": true,
+        "apifyProxyGroups": [
+          "RESIDENTIAL"
+        ]
+      },
+      "prefill": {
+        "useApifyProxy": true,
+        "apifyProxyGroups": [
+          "RESIDENTIAL"
+        ]
+      }
+    }
+  },
+  "required": []
+}

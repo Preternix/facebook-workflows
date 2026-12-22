@@ -1,0 +1,191 @@
+{
+  "name": "Facebook Competitor Pages Monitor to Google Sheets",
+  "nodes": [
+    {
+      "id": "7f3b2c10-5e8d-4a96-b1c4-040000000001",
+      "name": "Schedule",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        100
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 6 * * *"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "7f3b2c10-5e8d-4a96-b1c4-040000000002",
+      "name": "Run Manually",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        300
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "7f3b2c10-5e8d-4a96-b1c4-040000000003",
+      "name": "Run Pages Scraper",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        440,
+        200
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/deepmine~facebook-pages-scraper/run-sync-get-dataset-items?timeout=240&maxTotalChargeUsd=0.10&clean=true&limit=50",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer YOUR_APIFY_TOKEN"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"startUrls\": [\n    {\n      \"url\": \"https://www.facebook.com/shakeshack\"\n    },\n    {\n      \"url\": \"https://www.facebook.com/bluebottlecoffee\"\n    },\n    {\n      \"url\": \"https://www.facebook.com/stumptowncoffee\"\n    }\n  ]\n}",
+        "options": {
+          "timeout": 300000,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "executeOnce": true
+    },
+    {
+      "id": "7f3b2c10-5e8d-4a96-b1c4-040000000004",
+      "name": "Build Snapshot Rows",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        660,
+        200
+      ],
+      "parameters": {
+        "jsCode": "const text = (value) => typeof value === 'string' ? value.trim() : '';\nconst count = (value) => Number.isFinite(value) ? value : null;\nfunction facebookUrl(value) {\n  const url = text(value);\n  return /^https:\\/\\/(?:www\\.|m\\.|web\\.)?facebook\\.com\\/\\S+$/.test(url) ? url.replace(/^https:\\/\\/(?:m|web)\\./, 'https://www.') : '';\n}\nfunction datasetRows() {\n  const rows = $input.first().json.body;\n  if (!Array.isArray(rows)) throw new Error('Expected an Apify dataset array.');\n  return rows.filter((row) => row && typeof row === 'object');\n}\nfunction forget(store, days) {\n  const now = Date.now();\n  for (const [key, at] of Object.entries(store)) if (now - at > days * 86400000) delete store[key];\n}\nconst state = $getWorkflowStaticData('global');\nstate.followers ??= {};\nconst day = new Date().toISOString().slice(0, 10);\nconst out = [];\nfor (const row of datasetRows()) {\n  const id = text(row.pageId) || facebookUrl(row.pageUrl);\n  if (!id || out.some((item) => item.json.pageKey === id)) continue;\n  const followers = count(row.followers);\n  const before = state.followers[id];\n  out.push({ json: {\n    pageKey: id,\n    date: day,\n    page: text(row.title),\n    pageUrl: facebookUrl(row.pageUrl),\n    followers: followers ?? '',\n    followersChange: followers !== null && Number.isFinite(before) ? followers - before : '',\n    rating: count(row.ratingOverall) ?? '',\n    ratingCount: count(row.ratingCount) ?? '',\n    talkingAbout: count(row.talkingAbout) ?? '',\n    runningAds: row.isRunningAds === true ? 'yes' : row.isRunningAds === false ? 'no' : '',\n    category: text(row.category),\n  } });\n}\nreturn out;"
+      }
+    },
+    {
+      "id": "7f3b2c10-5e8d-4a96-b1c4-040000000005",
+      "name": "Append Snapshot to Google Sheets",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        880,
+        200
+      ],
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "REPLACE_WITH_SPREADSHEET_ID",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Competitor Pages",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData"
+        },
+        "options": {
+          "cellFormat": "RAW",
+          "handlingExtraData": "ignoreIt"
+        }
+      }
+    },
+    {
+      "id": "7f3b2c10-5e8d-4a96-b1c4-040000000006",
+      "name": "Remember Followers",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1100,
+        200
+      ],
+      "parameters": {
+        "jsCode": "const state = $getWorkflowStaticData('global');\nstate.followers ??= {};\nconst rows = $('Build Snapshot Rows').all();\nif ($input.all().length !== rows.length) throw new Error('Google Sheets did not confirm every row.');\nfor (const { json } of rows) if (Number.isFinite(json.followers)) state.followers[json.pageKey] = json.followers;\nreturn [{ json: { saved: rows.length } }];"
+      }
+    }
+  ],
+  "connections": {
+    "Run Pages Scraper": {
+      "main": [
+        [
+          {
+            "node": "Build Snapshot Rows",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Snapshot Rows": {
+      "main": [
+        [
+          {
+            "node": "Append Snapshot to Google Sheets",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append Snapshot to Google Sheets": {
+      "main": [
+        [
+          {
+            "node": "Remember Followers",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Schedule": {
+      "main": [
+        [
+          {
+            "node": "Run Pages Scraper",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run Manually": {
+      "main": [
+        [
+          {
+            "node": "Run Pages Scraper",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "UTC",
+    "executionTimeout": 600
+  },
+  "active": false
+}

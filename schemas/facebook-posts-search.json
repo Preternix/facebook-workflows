@@ -1,0 +1,135 @@
+{
+  "title": "Facebook Posts Search",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "searchQueries": {
+      "title": "Search posts by keyword",
+      "type": "array",
+      "description": "Words to search Facebook posts for, e.g. <code>black friday</code>. Each keyword returns public posts that match it, with the same fields as page posts plus <code>searchQuery</code>. 'Max posts' applies per keyword.",
+      "editor": "stringList"
+    },
+    "searchSortBy": {
+      "title": "Search results order",
+      "type": "string",
+      "description": "Top results (Facebook's own order) or most recent first.",
+      "editor": "select",
+      "enum": [
+        "top",
+        "recent"
+      ],
+      "enumTitles": [
+        "Top",
+        "Most recent"
+      ],
+      "default": "top"
+    },
+    "searchLocation": {
+      "title": "Search location",
+      "type": "string",
+      "description": "Only posts tagged at this place: a Facebook location ID like <code>106078429431815</code> (London), or the place's Facebook link, which ends in that ID. With a location, results come newest first (Facebook applies the filter to the recent order only). Every search row carries <code>taggedLocationId</code>, <code>taggedLocationName</code> and <code>taggedLocationUrl</code> when the post is tagged at a place.",
+      "editor": "textfield"
+    },
+    "resultsLimit": {
+      "title": "Posts per page",
+      "type": "integer",
+      "description": "The newest posts to get from each page (empty: every post the page shows, like apify/facebook-posts-scraper). Facebook gives pages' posts newest first, years deep.",
+      "editor": "number",
+      "minimum": 1,
+      "prefill": 50
+    },
+    "captionText": {
+      "title": "Video transcripts (free)",
+      "type": "boolean",
+      "description": "Also get each video's captions as plain text (<code>transcriptText</code>), where the video has captions. Free: no extra charge. The captions file's link (<code>captionsUrl</code>) is in every video row either way.",
+      "default": false
+    },
+    "onlyPostsNewerThan": {
+      "title": "Posts newer than",
+      "type": "string",
+      "description": "Only posts published after this date: <code>2026-01-31</code>, an ISO time, or relative like <code>7 days</code>, <code>3 months</code>. The run stops reading a page once its posts are older.",
+      "editor": "datepicker",
+      "dateType": "absoluteOrRelative",
+      "sectionCaption": "Time frame",
+      "sectionDescription": "Keep only posts from a period. Date filters cost nothing extra."
+    },
+    "onlyPostsOlderThan": {
+      "title": "Posts older than",
+      "type": "string",
+      "description": "Only posts published before this date (same formats).",
+      "editor": "datepicker",
+      "dateType": "absoluteOrRelative"
+    },
+    "includeComments": {
+      "title": "Get each post's comments",
+      "type": "boolean",
+      "description": "Also get each post's comments, into a separate Comments dataset (the run's Output tab shows both). Each comment is charged as a 'comment' event, on top of the post. Off: no comments are read and none is charged.",
+      "default": false,
+      "sectionCaption": "Comments (optional, paid per comment)",
+      "sectionDescription": "Off by default. Turn on 'Get each post's comments' to also get the comments. They are charged on top of the posts. The other settings here are used only then."
+    },
+    "maxCommentsPerPost": {
+      "title": "Comments per post",
+      "type": "integer",
+      "description": "Up to this many comments of each post (with 'Get each post's comments' on).",
+      "editor": "number",
+      "minimum": 1,
+      "default": 20
+    },
+    "viewOption": {
+      "title": "Comments order",
+      "type": "string",
+      "description": "Facebook's own comment orders.",
+      "editor": "select",
+      "enum": [
+        "RANKED_UNFILTERED",
+        "RANKED_THREADED",
+        "RECENT_ACTIVITY"
+      ],
+      "enumTitles": [
+        "All comments",
+        "Most relevant",
+        "Newest first"
+      ],
+      "default": "RANKED_UNFILTERED"
+    },
+    "includeNestedComments": {
+      "title": "Include replies",
+      "type": "boolean",
+      "description": "Replies to comments (up to 3 levels), each as its own row with the comment it answers.",
+      "default": false
+    },
+    "onlyCommentsNewerThan": {
+      "title": "Comments newer than",
+      "type": "string",
+      "description": "Only comments written after this date (comments are then read newest first).",
+      "editor": "datepicker",
+      "dateType": "absoluteOrRelative"
+    },
+    "apifyCompatible": {
+      "title": "Rows shaped like apify/facebook-posts-scraper",
+      "type": "boolean",
+      "description": "For code written against apify/facebook-posts-scraper's rows: <code>topComments</code> and <code>collaborators</code> hold objects (as <code>topCommentsDetails</code> and <code>collaboratorsDetails</code>), <code>collaborators</code> is <code>[]</code> on a post without any, and a field the post has no value for is left out instead of <code>null</code>. Every other key stays as it is. Off: the rows as described on the Output tab.",
+      "default": false,
+      "sectionCaption": "Advanced"
+    },
+    "proxyConfiguration": {
+      "title": "Proxy",
+      "type": "object",
+      "description": "Apify Proxy datacenter IPs by default.",
+      "editor": "proxy",
+      "default": {
+        "useApifyProxy": true
+      }
+    },
+    "residentialFallback": {
+      "title": "Retry refused calls on residential IPs",
+      "type": "boolean",
+      "description": "When Facebook refuses a datacenter IP, ask again on a residential one.",
+      "default": true
+    }
+  },
+  "required": [
+    "searchQueries"
+  ]
+}

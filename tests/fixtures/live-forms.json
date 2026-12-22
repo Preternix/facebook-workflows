@@ -1,0 +1,308 @@
+{
+  "note": "Published input forms of the Actors in this kit: field names, required fields and strict values. Dec 5, 2026 latest builds, except Facebook Posts Search and Facebook Page Search (Dec 2 field lists). A native input in this kit must run on these forms as published.",
+  "actors": {
+    "deepmine/facebook-posts-scraper": {
+      "build": "1.21.6",
+      "checked": "2026-12-05",
+      "fields": [
+        "startUrls",
+        "searchQueries",
+        "searchSortBy",
+        "searchLocation",
+        "resultsLimit",
+        "captionText",
+        "onlyPostsNewerThan",
+        "onlyPostsOlderThan",
+        "includeComments",
+        "maxCommentsPerPost",
+        "viewOption",
+        "includeNestedComments",
+        "onlyCommentsNewerThan",
+        "apifyCompatible",
+        "proxyConfiguration",
+        "residentialFallback"
+      ],
+      "required": [],
+      "requiredWithDefault": [],
+      "strictValues": {
+        "searchSortBy": [
+          "top",
+          "recent"
+        ],
+        "viewOption": [
+          "RANKED_UNFILTERED",
+          "RANKED_THREADED",
+          "RECENT_ACTIVITY"
+        ]
+      },
+      "strictItemValues": {}
+    },
+    "deepmine/facebook-comments-scraper": {
+      "build": "0.3.1",
+      "checked": "2026-12-05",
+      "fields": [
+        "startUrls",
+        "resultsLimit",
+        "includeNestedComments",
+        "maxRepliesPerComment",
+        "viewOption",
+        "onlyCommentsNewerThan",
+        "onlyCommentsOlderThan",
+        "proxyConfiguration",
+        "residentialFallback",
+        "postUrls",
+        "targetComments",
+        "orderingMode",
+        "includeReplies",
+        "proxyUrls"
+      ],
+      "required": [],
+      "requiredWithDefault": [],
+      "strictValues": {
+        "viewOption": [
+          "RANKED_UNFILTERED",
+          "RANKED_THREADED",
+          "RECENT_ACTIVITY"
+        ],
+        "orderingMode": [
+          "MOST_RELEVANT",
+          "NEWEST",
+          "ALL"
+        ]
+      },
+      "strictItemValues": {}
+    },
+    "deepmine/facebook-pages-scraper": {
+      "build": "0.4.1",
+      "checked": "2026-12-05",
+      "fields": [
+        "startUrls",
+        "maxPages",
+        "maxConcurrency",
+        "proxyConfiguration",
+        "residentialFallback"
+      ],
+      "required": [
+        "startUrls"
+      ],
+      "requiredWithDefault": [],
+      "strictValues": {},
+      "strictItemValues": {}
+    },
+    "deepmine/facebook-groups-scraper": {
+      "build": "0.2.3",
+      "checked": "2026-12-05",
+      "fields": [
+        "startUrls",
+        "resultsLimit",
+        "viewOption",
+        "onlyPostsNewerThan",
+        "onlyPostsOlderThan",
+        "includeComments",
+        "maxCommentsPerPost",
+        "commentsSortOrder",
+        "includeNestedComments",
+        "onlyCommentsNewerThan",
+        "maxConcurrency",
+        "proxyConfiguration"
+      ],
+      "required": [
+        "startUrls"
+      ],
+      "requiredWithDefault": [],
+      "strictValues": {
+        "viewOption": [
+          "CHRONOLOGICAL",
+          "RECENT_ACTIVITY",
+          "TOP_POSTS",
+          "CHRONOLOGICAL_LISTINGS"
+        ],
+        "commentsSortOrder": [
+          "RANKED_UNFILTERED",
+          "RANKED_THREADED",
+          "RECENT_ACTIVITY"
+        ]
+      },
+      "strictItemValues": {}
+    },
+    "deepmine/facebook-marketplace-scraper": {
+      "build": "0.2.5",
+      "checked": "2026-12-05",
+      "fields": [
+        "startUrls",
+        "searchKeyword",
+        "location",
+        "minPrice",
+        "maxPrice",
+        "daysSinceListed",
+        "sortBy",
+        "condition",
+        "deliveryMethod",
+        "radiusKm",
+        "resultsLimit",
+        "includeListingDetails",
+        "getAllListingPhotos",
+        "maxConcurrency",
+        "proxyConfiguration"
+      ],
+      "required": [],
+      "requiredWithDefault": [],
+      "strictValues": {
+        "daysSinceListed": [
+          "",
+          "1",
+          "7",
+          "30"
+        ],
+        "sortBy": [
+          "",
+          "best_match",
+          "creation_time_descend",
+          "price_ascend",
+          "price_descend",
+          "distance_ascend"
+        ],
+        "deliveryMethod": [
+          "",
+          "local_pickup",
+          "shipping"
+        ]
+      },
+      "strictItemValues": {
+        "condition": [
+          "new",
+          "used_like_new",
+          "used_good",
+          "used_fair"
+        ]
+      }
+    },
+    "deepmine/facebook-reels-scraper": {
+      "build": "0.2.2",
+      "checked": "2026-12-05",
+      "fields": [
+        "startUrls",
+        "resultsLimit",
+        "onlyPostsNewerThan",
+        "captionText",
+        "onlyPostsOlderThan",
+        "maxConcurrency",
+        "residentialFallback",
+        "proxyConfiguration"
+      ],
+      "required": [
+        "startUrls"
+      ],
+      "requiredWithDefault": [],
+      "strictValues": {},
+      "strictItemValues": {}
+    },
+    "deepmine/facebook-photos-scraper": {
+      "build": "0.2.2",
+      "checked": "2026-12-05",
+      "fields": [
+        "startUrls",
+        "resultsLimit",
+        "onlyPhotosNewerThan",
+        "proxyConfiguration",
+        "residentialFallback"
+      ],
+      "required": [
+        "startUrls"
+      ],
+      "requiredWithDefault": [],
+      "strictValues": {},
+      "strictItemValues": {}
+    },
+    "deepmine/facebook-video-downloader": {
+      "build": "0.4.1",
+      "checked": "2026-12-05",
+      "fields": [
+        "videoUrls",
+        "captionText",
+        "onlyPostsNewerThan",
+        "onlyPostsOlderThan",
+        "maxConcurrency",
+        "residentialFallback",
+        "proxyConfiguration"
+      ],
+      "required": [],
+      "requiredWithDefault": [],
+      "strictValues": {},
+      "strictItemValues": {}
+    },
+    "deepmine/facebook-posts-search": {
+      "build": "0.4.1",
+      "checked": "2026-12-02",
+      "fields": [
+        "searchQueries",
+        "searchSortBy",
+        "searchLocation",
+        "resultsLimit",
+        "captionText",
+        "onlyPostsNewerThan",
+        "onlyPostsOlderThan",
+        "includeComments",
+        "maxCommentsPerPost",
+        "viewOption",
+        "includeNestedComments",
+        "onlyCommentsNewerThan",
+        "apifyCompatible",
+        "proxyConfiguration",
+        "residentialFallback"
+      ],
+      "required": [
+        "searchQueries"
+      ],
+      "requiredWithDefault": [],
+      "strictValues": {
+        "searchSortBy": [
+          "top",
+          "recent"
+        ],
+        "viewOption": [
+          "RANKED_UNFILTERED",
+          "RANKED_THREADED",
+          "RECENT_ACTIVITY"
+        ]
+      },
+      "strictItemValues": {}
+    },
+    "deepmine/facebook-page-search": {
+      "build": "0.2.18",
+      "checked": "2026-12-02",
+      "fields": [
+        "keywords",
+        "startUrls",
+        "locations",
+        "maxResultsPerSearch",
+        "onlyWithEmail",
+        "onlyWithPhone",
+        "onlyWithWebsite",
+        "withoutWebsiteOnly",
+        "minFollowers",
+        "maxFollowers",
+        "verifiedOnly",
+        "adsStatus",
+        "minRatingPercent",
+        "excludePageIds",
+        "onlyNewPages",
+        "monitoringStore",
+        "countryCode",
+        "languageCode",
+        "proxyConfiguration",
+        "residentialFallback"
+      ],
+      "required": [],
+      "requiredWithDefault": [],
+      "strictValues": {
+        "adsStatus": [
+          "any",
+          "running",
+          "notRunning"
+        ]
+      },
+      "strictItemValues": {}
+    }
+  }
+}

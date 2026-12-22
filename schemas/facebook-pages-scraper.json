@@ -1,0 +1,123 @@
+{
+  "title": "Facebook Pages Scraper",
+  "type": "object",
+  "schemaVersion": 1,
+  "description": "Paste Facebook page links and get one row per page: contact details (phones, emails, websites, address with map pin, social links), rating, price range, services, hours, followers and check-ins, plus page transparency (creation date, ad status, owner, Ad Library id). No login, no cookies.<br><br>⭐ Getting good results? <a href='https://console.apify.com/actors/z6dbGjRegeYcgz1UA/info/reviews' target='_blank' rel='noopener'>Rate this Actor</a>: it takes 10 seconds and helps others find it.",
+  "properties": {
+    "startUrls": {
+      "title": "🏢 Facebook page links",
+      "type": "array",
+      "editor": "requestListSources",
+      "description": "Public Facebook pages: <code>https://www.facebook.com/copperkettleyqr</code>, <code>facebook.com/profile.php?id=...</code> or just the page name. One row per page.",
+      "prefill": [
+        {
+          "url": "https://www.facebook.com/copperkettleyqr"
+        },
+        {
+          "url": "https://www.facebook.com/HiltonGardenInnMontrealAirport"
+        },
+        {
+          "url": "https://www.facebook.com/KatzsDeli"
+        },
+        {
+          "url": "https://www.facebook.com/joesstonecrab"
+        },
+        {
+          "url": "https://www.facebook.com/commanderspalace"
+        },
+        {
+          "url": "https://www.facebook.com/fairmontbanffsprings"
+        },
+        {
+          "url": "https://www.facebook.com/goldsgymvenice"
+        },
+        {
+          "url": "https://www.facebook.com/cafecentralwien"
+        },
+        {
+          "url": "https://www.facebook.com/boroughmarket"
+        },
+        {
+          "url": "https://www.facebook.com/russanddaughters"
+        },
+        {
+          "url": "https://www.facebook.com/lukeslobster"
+        },
+        {
+          "url": "https://www.facebook.com/franklinbbq"
+        },
+        {
+          "url": "https://www.facebook.com/magnoliabakery"
+        },
+        {
+          "url": "https://www.facebook.com/strandbookstore"
+        },
+        {
+          "url": "https://www.facebook.com/stumptowncoffee"
+        },
+        {
+          "url": "https://www.facebook.com/portosbakery"
+        },
+        {
+          "url": "https://www.facebook.com/powellsbooks"
+        },
+        {
+          "url": "https://www.facebook.com/levainbakery"
+        },
+        {
+          "url": "https://www.facebook.com/RotoRooter"
+        },
+        {
+          "url": "https://www.facebook.com/bluebottlecoffee"
+        },
+        {
+          "url": "https://www.facebook.com/shakeshack"
+        },
+        {
+          "url": "https://www.facebook.com/theritzlondon"
+        },
+        {
+          "url": "https://www.facebook.com/intelligentsiacoffee"
+        },
+        {
+          "url": "https://www.facebook.com/UNclimatechange"
+        }
+      ]
+    },
+    "maxPages": {
+      "title": "🔢 Maximum supplied page links",
+      "type": "integer",
+      "editor": "number",
+      "minimum": 1,
+      "description": "Read only the first this many of the page links you list above; it does not look for more pages. The prefilled 100 is a ceiling above the 24 example links (empty: all of them).",
+      "prefill": 100
+    },
+    "maxConcurrency": {
+      "title": "Concurrency",
+      "type": "integer",
+      "editor": "number",
+      "minimum": 1,
+      "maximum": 32,
+      "default": 16,
+      "sectionCaption": "Advanced",
+      "description": "Calls at once (two a page)."
+    },
+    "proxyConfiguration": {
+      "title": "Proxy",
+      "type": "object",
+      "editor": "proxy",
+      "sectionCaption": "Advanced",
+      "description": "Apify Proxy datacenter IPs by default: they find each page and read its header.",
+      "default": {
+        "useApifyProxy": true
+      }
+    },
+    "residentialFallback": {
+      "title": "Use residential IPs where Facebook needs them",
+      "type": "boolean",
+      "description": "On: each page's About fields are read on residential IPs (Facebook answers that query only there), and calls every datacenter IP refused are asked again there. Off: datacenter only (slower; Facebook refuses more pages).",
+      "default": true
+    }
+  },
+  "required": []
+}

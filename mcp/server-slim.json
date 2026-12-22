@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "preternix-facebook": {
+      "type": "http",
+      "url": "https://mcp.apify.com/?tools=fetch-actor-details,call-actor,get-actor-run,get-dataset-items,deepmine/facebook-posts-scraper,deepmine/facebook-comments-scraper,deepmine/facebook-pages-scraper,deepmine/facebook-groups-scraper,deepmine/facebook-marketplace-scraper"
+    }
+  }
+}

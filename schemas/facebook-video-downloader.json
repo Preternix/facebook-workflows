@@ -1,0 +1,66 @@
+{
+  "title": "Facebook Video Downloader",
+  "type": "object",
+  "schemaVersion": 1,
+  "description": "Paste Facebook video or reel links, press Start: one row per video with its MP4 download links (HD and SD, with sound), the audio track (M4A), every quality as its own file, file sizes, title, plays, reactions, comments and date. No login, no cookies.<br><br>⭐ Getting good results? <a href='https://console.apify.com/actors/Hp2QpzbyHtE8YtXrm/info/reviews' target='_blank' rel='noopener'>Rate this Actor</a>: it takes 10 seconds and helps others find it.",
+  "properties": {
+    "videoUrls": {
+      "title": "🎬 Video links",
+      "type": "array",
+      "editor": "stringList",
+      "description": "Facebook video links, one per line: reels (<code>facebook.com/reel/…</code>), videos (<code>facebook.com/page/videos/…</code>), watch links (<code>facebook.com/watch/?v=…</code>), share links (<code>facebook.com/share/v/…</code>, <code>/share/r/…</code>), <code>fb.watch</code> links or bare video ids. The same video linked twice is one row.",
+      "prefill": [
+        "https://www.facebook.com/watch/?v=10153231379946729",
+        "https://fb.watch/uvF966H52f/",
+        "https://www.facebook.com/natgeo/videos/1802564554282770/"
+      ]
+    },
+    "captionText": {
+      "title": "🗒️ Add transcripts",
+      "type": "boolean",
+      "description": "Adds transcriptText: each video's captions as plain text, when the video has captions. Free.",
+      "default": true
+    },
+    "onlyPostsNewerThan": {
+      "title": "📅 Videos newer than",
+      "type": "string",
+      "editor": "datepicker",
+      "dateType": "absoluteOrRelative",
+      "sectionCaption": "🎛️ Filters",
+      "sectionDescription": "Optional. Videos outside the dates are not charged.",
+      "description": "Only videos posted after this date, e.g. 2026-09-01 or 30 days. Empty = any date."
+    },
+    "onlyPostsOlderThan": {
+      "title": "📅 Videos older than",
+      "type": "string",
+      "editor": "datepicker",
+      "dateType": "absoluteOrRelative",
+      "description": "Only videos posted before this date, e.g. 2026-01-01 or 1 year. Empty = up to now."
+    },
+    "maxConcurrency": {
+      "title": "Concurrency",
+      "type": "integer",
+      "editor": "hidden",
+      "minimum": 1,
+      "default": 24,
+      "description": "Calls at once (16 links are read at a time, each a few short calls)."
+    },
+    "residentialFallback": {
+      "title": "Residential fallback",
+      "type": "boolean",
+      "editor": "hidden",
+      "description": "Calls every datacenter IP refused are asked again on residential IPs.",
+      "default": true
+    },
+    "proxyConfiguration": {
+      "title": "Proxy",
+      "type": "object",
+      "editor": "proxy",
+      "sectionCaption": "⚙️ Advanced",
+      "description": "Leave as is: Apify Proxy datacenter IPs read every video.",
+      "default": {
+        "useApifyProxy": true
+      }
+    }
+  }
+}

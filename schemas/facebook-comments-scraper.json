@@ -1,0 +1,133 @@
+{
+  "title": "Facebook Comments Scraper",
+  "description": "Paste Facebook post, reel, video or photo links and get every public comment and reply: author, text, date, reactions by type, reply counts, GIFs, photos and links, plus the post they sit under. No login, no cookies.<br><br>⭐ Getting good results? <a href='https://console.apify.com/actors/zr30S8WDFvgRPbIBF/info/reviews' target='_blank' rel='noopener'>Rate this Actor</a>: it takes 10 seconds and helps others find it.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "startUrls": {
+      "title": "Facebook post, reel, video or photo links",
+      "type": "array",
+      "description": "Public Facebook links: posts (<code>/posts/pfbid...</code>, <code>permalink.php?story_fbid=...</code>), reels (<code>/reel/...</code>), videos (<code>/videos/...</code>, <code>watch/?v=...</code>, <code>fb.watch/...</code>), photos (<code>photo/?fbid=...</code>), share links (<code>/share/p/...</code>, <code>/share/r/...</code>, <code>/share/v/...</code>) and public group posts. Page links are rejected: a page has no comment thread of its own.",
+      "editor": "requestListSources",
+      "prefill": [
+        {
+          "url": "https://www.facebook.com/humansofnewyork/posts/pfbid0318QNw3ZPiGiR8HrMaYaGontt6eGV9NrWVLZR4UiPpWnabgQa9BYYrz2KNGfx2fabl"
+        }
+      ]
+    },
+    "resultsLimit": {
+      "title": "Comments per post",
+      "type": "integer",
+      "description": "Up to this many comments (replies included) from each link. Empty: every comment Facebook shows, like apify/facebook-comments-scraper.",
+      "editor": "number",
+      "minimum": 1,
+      "prefill": 100
+    },
+    "includeNestedComments": {
+      "title": "Include replies",
+      "type": "boolean",
+      "description": "Replies too, up to the 3 levels Facebook shows (comment, reply, reply to a reply), each as its own row with the comment it answers and its thread's first comment. Replies count toward 'Comments per post'.",
+      "editor": "checkbox",
+      "prefill": true
+    },
+    "maxRepliesPerComment": {
+      "title": "Max replies per comment",
+      "type": "integer",
+      "description": "Up to this many replies under each comment (with 'Include replies'). Empty: every reply. 0: none.",
+      "editor": "number",
+      "minimum": 0
+    },
+    "viewOption": {
+      "title": "Sort comments",
+      "type": "string",
+      "description": "Facebook's own comment orders.",
+      "editor": "select",
+      "enumSuggestedValues": [
+        "RANKED_UNFILTERED",
+        "RANKED_THREADED",
+        "RECENT_ACTIVITY"
+      ],
+      "enumTitles": [
+        "All comments",
+        "Most relevant",
+        "Newest first"
+      ],
+      "default": "RANKED_UNFILTERED"
+    },
+    "onlyCommentsNewerThan": {
+      "title": "Comments newer than",
+      "type": "string",
+      "description": "Only comments written after this date: <code>2026-01-31</code>, an ISO time, or relative like <code>7 days</code>, <code>3 months</code>. Comments are then read newest first, and reading stops at the first older one.",
+      "editor": "datepicker",
+      "dateType": "absoluteOrRelative",
+      "sectionCaption": "Date window",
+      "sectionDescription": "Keep only comments from a period. Date filters cost nothing extra."
+    },
+    "onlyCommentsOlderThan": {
+      "title": "Comments older than",
+      "type": "string",
+      "description": "Only comments written before this date (same formats). With 'Comments newer than' this keeps a window.",
+      "editor": "datepicker",
+      "dateType": "absoluteOrRelative"
+    },
+    "proxyConfiguration": {
+      "title": "Proxy",
+      "type": "object",
+      "description": "Apify Proxy datacenter IPs by default.",
+      "editor": "proxy",
+      "default": {
+        "useApifyProxy": true
+      },
+      "sectionCaption": "Advanced"
+    },
+    "residentialFallback": {
+      "title": "Retry refused calls on residential IPs",
+      "type": "boolean",
+      "description": "On paid Apify plans, retry refused datacenter requests on residential IPs.",
+      "default": true
+    },
+    "postUrls": {
+      "title": "Post URLs (alias)",
+      "type": "array",
+      "description": "Additional public post URLs, as text or {\"url\": ...} items. Combined with startUrls; repeated links are skipped.",
+      "editor": "json",
+      "sectionCaption": "Compatibility aliases"
+    },
+    "targetComments": {
+      "title": "Target comments (alias)",
+      "type": "integer",
+      "description": "Comments and replies per post. -1 means all. If resultsLimit is also set, the smaller positive limit applies.",
+      "editor": "number",
+      "minimum": -1
+    },
+    "orderingMode": {
+      "title": "Ordering mode (alias)",
+      "type": "string",
+      "description": "Use this when viewOption is unset or set to its published default.",
+      "editor": "select",
+      "enumSuggestedValues": [
+        "MOST_RELEVANT",
+        "NEWEST",
+        "ALL"
+      ],
+      "enumTitles": [
+        "Most relevant",
+        "Newest first",
+        "All comments"
+      ]
+    },
+    "includeReplies": {
+      "title": "Include replies (alias)",
+      "type": "boolean",
+      "description": "Used when includeNestedComments is unset.",
+      "editor": "checkbox"
+    },
+    "proxyUrls": {
+      "title": "Custom proxy URLs (alias)",
+      "type": "array",
+      "description": "HTTP(S) proxy addresses. Used when proxyConfiguration is unset or set to its published default.",
+      "editor": "stringList"
+    }
+  },
+  "required": []
+}
