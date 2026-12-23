@@ -1,5 +1,7 @@
 # Switch from Apify Facebook Comments Scraper
 
+**At least 11x cheaper than `apify/facebook-comments-scraper`: $0.15 against $2.00 per 1,000 on Starter. $0 start fee. No Facebook login or cookies.**
+
 [Facebook Comments Scraper](https://apify.com/deepmine/facebook-comments-scraper) reads the input of [`apify/facebook-comments-scraper`](https://apify.com/apify/facebook-comments-scraper) with the same field names and the same meaning, so a saved input runs after you change only the Actor ID.
 
 ## Change the Actor ID
@@ -43,13 +45,13 @@ Rows carry the field names of Apify's comment rows, including `commentId`, `comm
 
 ## Prices
 
-USD per 1,000 comments, December 21, 2026. Bronze, Silver and Gold are the price tiers of the Apify Starter, Scale and Business plans.
+USD per 1,000 comments, December 22, 2026.
 
-| Tier | Facebook Comments Scraper (Preternix) | Apify Facebook Comments Scraper | Apify date filter add-on |
+| Plan | Facebook Comments Scraper (Preternix) | Apify Facebook Comments Scraper | Apify date filter add-on |
 | --- | ---: | ---: | ---: |
 | Free | $0.15 | $2.50 | $2.00 |
-| Bronze | $0.15 | $2.00 | $1.00 |
-| Silver | $0.13 | $1.70 | $0.80 |
-| Gold | $0.12 | $1.40 | $0.70 |
+| Starter | $0.15 | $2.00 | $1.00 |
+| Scale | $0.13 | $1.70 | $0.80 |
+| Business | $0.12 | $1.40 | $0.70 |
 
-Apify also lists a start charge of $0.001 per run. The Preternix Actor has no start charge and no date filter charge. Example: 10,000 comments with a date window on the Bronze tier cost $30.00 on Apify and $1.50 here.
+Apify also lists a start charge of $0.001 per run. The Preternix Actor has no start charge and no date filter charge. Example: 10,000 comments with a date window on the Starter plan cost $30.00 on Apify and $1.50 here.

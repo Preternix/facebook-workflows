@@ -1,5 +1,7 @@
 # Switch from Curious Coder Facebook Marketplace
 
+**At least 5x cheaper than `curious_coder/facebook-marketplace` with listing details: $0.29 against $1.50 per 1,000 on Starter. $0 start fee. No Facebook login or cookies.**
+
 [Facebook Marketplace Scraper](https://apify.com/deepmine/facebook-marketplace-scraper) reads the main fields of [`curious_coder/facebook-marketplace`](https://apify.com/curious_coder/facebook-marketplace), so a saved input runs after you change only the Actor ID. A few options have no counterpart; they are listed [below](#options-with-no-counterpart).
 
 ## Change the Actor ID
@@ -108,13 +110,13 @@ Field names differ from Curious Coder's rows. Each row has `id`, `listingUrl`, `
 
 ## Prices
 
-USD per 1,000 listings, December 21, 2026. Bronze, Silver and Gold are the price tiers of the Apify Starter, Scale and Business plans.
+USD per 1,000 listings, December 22, 2026.
 
-| Tier | Facebook Marketplace Scraper (Preternix), details included | Curious Coder listing | Curious Coder full details |
+| Plan | Facebook Marketplace Scraper (Preternix), details included | Curious Coder listing | Curious Coder full details |
 | --- | ---: | ---: | ---: |
 | Free | $0.29 | $0.50 | $1.00 |
-| Bronze | $0.29 | $0.50 | $1.00 |
-| Silver | $0.29 | $0.50 | $1.00 |
-| Gold | $0.29 | $0.50 | $1.00 |
+| Starter | $0.29 | $0.50 | $1.00 |
+| Scale | $0.29 | $0.50 | $1.00 |
+| Business | $0.29 | $0.50 | $1.00 |
 
-Curious Coder also lists a start charge of $0.00005 per GB of run memory. The Preternix price is lower on every tier, with or without details: on the Free tier, 1,000 listings with details cost $1.50 there and $0.29 here.
+Curious Coder also lists a start charge of $0.00005 per GB of run memory. The Preternix price is lower on every plan, with or without details: on the Free plan, 1,000 listings with details cost $1.50 there and $0.29 here.

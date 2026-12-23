@@ -1,6 +1,6 @@
 {
   "note": "For each Preternix Facebook Actor: its input schema, its prices, and per other Actor the field names of that Actor's input it reads that are not on its own form (dropIn), so that Actor's saved JSON runs unchanged. refusedAtZero lists the other Actor's options that stop a run before anything is read or charged, notRead the ones that are dropped with a note in the run log, and noEffect the ones that are accepted but change nothing. The tests check every guide example against this file.",
-  "checked": "2026-12-21",
+  "checked": "2026-12-22",
   "actors": {
     "deepmine/facebook-posts-scraper": {
       "title": "Facebook Posts Scraper",

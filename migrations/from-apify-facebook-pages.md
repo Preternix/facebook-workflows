@@ -1,5 +1,7 @@
 # Switch from Apify Facebook Pages Scraper
 
+**At least 8x cheaper than `apify/facebook-pages-scraper`: $0.89 against $8.20 per 1,000 on Starter. $0 start fee. No Facebook login or cookies.**
+
 [Facebook Pages Scraper](https://apify.com/deepmine/facebook-pages-scraper) reads the input of [`apify/facebook-pages-scraper`](https://apify.com/apify/facebook-pages-scraper) with the same field name, so a saved input runs after you change only the Actor ID.
 
 ## Change the Actor ID
@@ -46,13 +48,13 @@ Rows carry the field names of Apify's page rows, including `pageId`, `pageUrl`, 
 
 ## Prices
 
-USD per 1,000 pages, December 21, 2026. Bronze, Silver and Gold are the price tiers of the Apify Starter, Scale and Business plans.
+USD per 1,000 pages, December 22, 2026.
 
-| Tier | Facebook Pages Scraper (Preternix) | Apify Facebook Pages Scraper |
+| Plan | Facebook Pages Scraper (Preternix) | Apify Facebook Pages Scraper |
 | --- | ---: | ---: |
 | Free | $0.89 | $12.00 |
-| Bronze | $0.89 | $8.20 |
-| Silver | $0.79 | $6.50 |
-| Gold | $0.65 | $5.40 |
+| Starter | $0.89 | $8.20 |
+| Scale | $0.79 | $6.50 |
+| Business | $0.65 | $5.40 |
 
-Neither Actor has a start charge. Example: 5,000 pages on the Silver tier cost $32.50 on Apify and $3.95 here.
+Neither Actor has a start charge. Example: 5,000 pages on the Scale plan cost $32.50 on Apify and $3.95 here.

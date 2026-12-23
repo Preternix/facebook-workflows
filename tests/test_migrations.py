@@ -16,6 +16,8 @@ CONTRACTS = json.loads((ROOT / "migrations" / "contracts.json").read_text(encodi
 ACTORS = CONTRACTS["actors"]
 LIVE = json.loads((ROOT / "tests" / "fixtures" / "live-forms.json").read_text(encoding="utf-8"))["actors"]
 OTHERS = json.loads((ROOT / "tests" / "fixtures" / "other-actor-forms.json").read_text(encoding="utf-8"))["actors"]
+# Apify plan and the price tier it pays.
+TIERS = {"Free": "Free", "Starter": "Bronze", "Scale": "Silver", "Business": "Gold"}
 SKIP_DIRS = {".git", "__pycache__", "node_modules"}
 ALL_FILES = sorted(p for p in ROOT.rglob("*") if p.is_file() and not SKIP_DIRS & set(p.relative_to(ROOT).parts))
 MARKDOWN = [p for p in ALL_FILES if p.suffix == ".md"]
@@ -248,16 +250,32 @@ class Prices(unittest.TestCase):
                 self.assertEqual(contract["prices"]["Platinum"], contract["prices"]["Gold"])
                 self.assertEqual(contract["prices"]["Diamond"], contract["prices"]["Gold"])
 
+    def test_readme_opening_table_matches_the_contracts(self):
+        """The side-by-side table at the top: both prices, and the smallest gap over the four plans, rounded down."""
+        text = (ROOT / "README.md").read_text(encoding="utf-8").split("\n## ")[0]
+        rows = re.findall(r"^\| [^|]+ \| `([^`]+)` \| \[`([^`]+)`\]\([^)]+\) \| \$([\d.]+) to \*\*\$([\d.]+)\*\* \| \$([\d.]+) to \*\*\$([\d.]+)\*\* \| \*\*(\d+)x\*\* \|", text, re.M)
+        self.assertEqual(len(rows), 7)
+        gaps = []
+        for other, slug, *prices, gap in rows:
+            with self.subTest(actor=other):
+                theirs = next(v for v in CONTRACTS["otherActors"][other].values() if isinstance(v, dict) and "Bronze" in v)
+                ours = ACTORS[slug]["prices"]
+                self.assertEqual([float(p) for p in prices], [theirs["Bronze"], ours["Bronze"], theirs["Gold"], ours["Gold"]])
+                self.assertEqual(int(gap), int(min(theirs[t] / ours[t] for t in TIERS.values())))
+                gaps.append(int(gap))
+        self.assertIn(f"**{min(gaps)}x to {max(gaps)}x cheaper", text)
+
     def test_guide_price_tables_match_the_contracts(self):
         others = CONTRACTS["otherActors"]
         for path in sorted((ROOT / "migrations").glob("from-*.md")):
             text = path.read_text(encoding="utf-8")
-            table = re.findall(r"^\| (Free|Bronze|Silver|Gold) \| (.*) \|$", text, re.M)
-            target = re.search(r"\| Tier \| ([^|]+) \|", text).group(1)
+            table = re.findall(r"^\| (Free|Starter|Scale|Business) \| (.*) \|$", text, re.M)
+            target = re.search(r"\| Plan \| ([^|]+) \|", text).group(1)
             slug = next(s for s, c in ACTORS.items() if target.startswith(c["title"]) or (c["title"] == "Facebook Posts Search" and target.startswith("Facebook Posts Search")))
             with self.subTest(guide=path.name):
-                self.assertEqual([t for t, _ in table], ["Free", "Bronze", "Silver", "Gold"])
-                for tier, cells in table:
+                self.assertEqual([t for t, _ in table], ["Free", "Starter", "Scale", "Business"])
+                for plan, cells in table:
+                    tier = TIERS[plan]
                     values = [float(c.strip().lstrip("$")) for c in cells.split("|")]
                     self.assertEqual(values[0], ACTORS[slug]["prices"][tier], tier)
                     # Every other number in the row is a price of an Actor in the contracts on that tier.

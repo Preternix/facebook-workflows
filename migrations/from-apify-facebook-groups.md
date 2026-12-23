@@ -1,5 +1,7 @@
 # Switch from Apify Facebook Groups Scraper
 
+**At least 9x cheaper than `apify/facebook-groups-scraper`: $0.42 against $4.00 per 1,000 on Starter. $0 start fee. No Facebook login or cookies.**
+
 [Facebook Groups Scraper](https://apify.com/deepmine/facebook-groups-scraper) reads the input of [`apify/facebook-groups-scraper`](https://apify.com/apify/facebook-groups-scraper) with the same field names, so a saved input runs after you change only the Actor ID. It also reads the main fields of memo23's Facebook Public Group Posts Scraper, see [below](#from-memo23-public-group-posts-scraper). Only public groups can be read.
 
 ## Change the Actor ID
@@ -69,13 +71,13 @@ Not read, and named in the run log when present: `url`, `search`, `searchKeyword
 
 ## Prices
 
-USD per 1,000 group posts, December 21, 2026. Bronze, Silver and Gold are the price tiers of the Apify Starter, Scale and Business plans.
+USD per 1,000 group posts, December 22, 2026.
 
-| Tier | Facebook Groups Scraper (Preternix) | Apify Facebook Groups Scraper | Apify date filter add-on | memo23 Public Group Posts |
+| Plan | Facebook Groups Scraper (Preternix) | Apify Facebook Groups Scraper | Apify date filter add-on | memo23 Public Group Posts |
 | --- | ---: | ---: | ---: | ---: |
 | Free | $0.42 | $5.00 | $2.00 | $1.50 |
-| Bronze | $0.42 | $4.00 | $1.00 | $1.50 |
-| Silver | $0.35 | $3.30 | $0.80 | $1.425 |
-| Gold | $0.22 | $2.60 | $0.70 | $1.35 |
+| Starter | $0.42 | $4.00 | $1.00 | $1.50 |
+| Scale | $0.35 | $3.30 | $0.80 | $1.425 |
+| Business | $0.22 | $2.60 | $0.70 | $1.35 |
 
-Apify also lists a start charge of $0.001 per run, and memo23 a start charge of $0.008 per GB of run memory. The Preternix Actor has no start charge and no date filter charge. Example: 2,000 group posts with a date window on the Free tier cost $14.00 on Apify, $3.00 on memo23 plus its start charge, and $0.84 here.
+Apify also lists a start charge of $0.001 per run, and memo23 a start charge of $0.008 per GB of run memory. The Preternix Actor has no start charge and no date filter charge. Example: 2,000 group posts with a date window on the Free plan cost $14.00 on Apify, $3.00 on memo23 plus its start charge, and $0.84 here.

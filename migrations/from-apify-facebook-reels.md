@@ -1,5 +1,7 @@
 # Switch from Apify Facebook Reels Scraper
 
+**At least 4x cheaper than `apify/facebook-reels-scraper`: $1.19 against $5.00 per 1,000 on Starter. $0 start fee. No Facebook login or cookies.**
+
 [Facebook Reels Scraper](https://apify.com/deepmine/facebook-reels-scraper) reads the input of [`apify/facebook-reels-scraper`](https://apify.com/apify/facebook-reels-scraper) with the same field names, so a saved input runs after you change only the Actor ID.
 
 ## Change the Actor ID
@@ -39,13 +41,13 @@ Rows carry the field names of Apify's reel rows, including `id`, `url`, `faceboo
 
 ## Prices
 
-USD per 1,000 reels, December 21, 2026. Bronze, Silver and Gold are the price tiers of the Apify Starter, Scale and Business plans.
+USD per 1,000 reels, December 22, 2026.
 
-| Tier | Facebook Reels Scraper (Preternix) | Apify Facebook Reels Scraper |
+| Plan | Facebook Reels Scraper (Preternix) | Apify Facebook Reels Scraper |
 | --- | ---: | ---: |
 | Free | $1.19 | $5.00 |
-| Bronze | $1.19 | $5.00 |
-| Silver | $0.95 | $4.09 |
-| Gold | $0.79 | $3.16 |
+| Starter | $1.19 | $5.00 |
+| Scale | $0.95 | $4.09 |
+| Business | $0.79 | $3.16 |
 
-Neither Actor has a start charge, and transcripts are included. Example: 2,000 reels on the Bronze tier cost $10.00 on Apify and $2.38 here.
+Neither Actor has a start charge, and transcripts are included. Example: 2,000 reels on the Starter plan cost $10.00 on Apify and $2.38 here.

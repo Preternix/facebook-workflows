@@ -1,5 +1,7 @@
 # Switch from Apify Facebook Photos Scraper
 
+**At least 5x cheaper than `apify/facebook-photos-scraper`: $0.29 against $2.00 per 1,000 on Starter. $0 start fee. No Facebook login or cookies.**
+
 [Facebook Photos Scraper](https://apify.com/deepmine/facebook-photos-scraper) reads the input of [`apify/facebook-photos-scraper`](https://apify.com/apify/facebook-photos-scraper) with the same field names, so a saved input runs after you change only the Actor ID.
 
 ## Change the Actor ID
@@ -37,13 +39,13 @@ Rows carry these field names of Apify's photo rows: `id`, `url`, `image`, `width
 
 ## Prices
 
-USD per 1,000 photos, December 21, 2026. Bronze, Silver and Gold are the price tiers of the Apify Starter, Scale and Business plans.
+USD per 1,000 photos, December 22, 2026.
 
-| Tier | Facebook Photos Scraper (Preternix) | Apify Facebook Photos Scraper |
+| Plan | Facebook Photos Scraper (Preternix) | Apify Facebook Photos Scraper |
 | --- | ---: | ---: |
 | Free | $0.29 | $3.00 |
-| Bronze | $0.29 | $2.00 |
-| Silver | $0.25 | $1.60 |
-| Gold | $0.19 | $1.10 |
+| Starter | $0.29 | $2.00 |
+| Scale | $0.25 | $1.60 |
+| Business | $0.19 | $1.10 |
 
-Apify also lists a start charge of $0.001 per run; the Preternix Actor has none. The Preternix price is lower on all four tiers. For example, 1,000 photos on the Free tier cost $3.00 on Apify and $0.29 here. Apify's Platinum and Diamond prices are lower than its Gold price, so check its Pricing tab if you are on one of those.
+Apify also lists a start charge of $0.001 per run; the Preternix Actor has none. The Preternix price is lower on all four plans. For example, 1,000 photos on the Free plan cost $3.00 on Apify and $0.29 here. Apify's Platinum and Diamond prices are lower than its Gold price, so check its Pricing tab if you are on one of those.

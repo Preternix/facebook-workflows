@@ -1,6 +1,25 @@
 # Facebook Workflows
 
-Collect public Facebook posts, comments, pages, group posts, Marketplace listings, reels, photos and videos with the Preternix Facebook Actors on Apify. This MIT-licensed kit has quickstarts in Python, Node.js and curl, switch guides for the most used Facebook Actors, four n8n workflows, an MCP setup for AI assistants and a Claude skill.
+**4x to 11x cheaper than Apify's own Facebook Actors. $0 start fee. No Facebook login or cookies.** Change one Actor ID and keep your saved input.
+
+```diff
+- client.actor("apify/facebook-posts-scraper").call(run_input=run_input)
++ client.actor("deepmine/facebook-posts-scraper").call(run_input=run_input)
+```
+
+| Job | You use today | Change to | Starter | Business | Cheaper | Switch |
+| --- | --- | --- | ---: | ---: | ---: | --- |
+| Posts | `apify/facebook-posts-scraper` | [`deepmine/facebook-posts-scraper`](https://apify.com/deepmine/facebook-posts-scraper) | $4.00 to **$0.69** | $2.00 to **$0.49** | **4x** | [Guide](migrations/from-apify-facebook-posts.md) |
+| Comments | `apify/facebook-comments-scraper` | [`deepmine/facebook-comments-scraper`](https://apify.com/deepmine/facebook-comments-scraper) | $2.00 to **$0.15** | $1.40 to **$0.12** | **11x** | [Guide](migrations/from-apify-facebook-comments.md) |
+| Pages | `apify/facebook-pages-scraper` | [`deepmine/facebook-pages-scraper`](https://apify.com/deepmine/facebook-pages-scraper) | $8.20 to **$0.89** | $5.40 to **$0.65** | **8x** | [Guide](migrations/from-apify-facebook-pages.md) |
+| Group posts | `apify/facebook-groups-scraper` | [`deepmine/facebook-groups-scraper`](https://apify.com/deepmine/facebook-groups-scraper) | $4.00 to **$0.42** | $2.60 to **$0.22** | **9x** | [Guide](migrations/from-apify-facebook-groups.md) |
+| Marketplace listings | `apify/facebook-marketplace-scraper` | [`deepmine/facebook-marketplace-scraper`](https://apify.com/deepmine/facebook-marketplace-scraper) | $5.00 to **$0.29** | $2.60 to **$0.29** | **8x** | [Guide](migrations/from-apify-facebook-marketplace.md) |
+| Reels | `apify/facebook-reels-scraper` | [`deepmine/facebook-reels-scraper`](https://apify.com/deepmine/facebook-reels-scraper) | $5.00 to **$1.19** | $3.16 to **$0.79** | **4x** | [Guide](migrations/from-apify-facebook-reels.md) |
+| Photos | `apify/facebook-photos-scraper` | [`deepmine/facebook-photos-scraper`](https://apify.com/deepmine/facebook-photos-scraper) | $2.00 to **$0.29** | $1.10 to **$0.19** | **5x** | [Guide](migrations/from-apify-facebook-photos.md) |
+
+USD per 1,000 results, Apify Store list prices checked December 22, 2026. "Cheaper" is the smallest gap over the Free, Starter, Scale and Business plans, rounded down. Start fees and add-ons of the other Actors, such as a date filter or listing details, are left out.
+
+Collect public Facebook posts, comments, pages, group posts, Marketplace listings, reels, photos and videos. This MIT-licensed kit has quickstarts in Python, Node.js and curl, switch guides for the most used Facebook Actors, four n8n workflows, an MCP setup for AI assistants and a Claude skill.
 
 - [Choose an Actor](#choose-an-actor)
 - [Run your first query](#run-your-first-query)
@@ -9,13 +28,13 @@ Collect public Facebook posts, comments, pages, group posts, Marketplace listing
 - [Connect an AI assistant](#connect-an-ai-assistant)
 - [Verify locally](#verify-locally)
 
-You need an Apify account to run the Actors. Public Facebook data needs no Facebook login, and no Actor here accepts cookies.
+You need an Apify account to run the Actors. More than 100,000 rows a month? Write to enterprise@preternix.com.
 
 ## Choose an Actor
 
-USD on December 21, 2026, per 1,000 results. Bronze, Silver and Gold are the price tiers of the Apify Starter, Scale and Business plans; the Platinum and Diamond tiers pay the Gold price. No Actor has a start charge. Check each Actor's **Pricing** tab for current rates.
+USD on December 22, 2026, per 1,000 results. On Apify Store these four plans are the price tiers Free, Bronze, Silver and Gold; the Platinum and Diamond tiers pay the Business price. No Actor has a start charge. Check each Actor's **Pricing** tab for current rates.
 
-| Actor | Use it for | Charged per | Free | Bronze | Silver | Gold |
+| Actor | Use it for | Charged per | Free | Starter | Scale | Business |
 | --- | --- | --- | ---: | ---: | ---: | ---: |
 | [Facebook Posts Scraper](https://apify.com/deepmine/facebook-posts-scraper) | A page's or profile's posts, with reactions by type, comments and shares counts, video views and transcripts, plus keyword searches | Post | $0.69 | $0.69 | $0.59 | $0.49 |
 | [Facebook Posts Search](https://apify.com/deepmine/facebook-posts-search) | Public posts that match keywords, top or newest first, optionally at one place | Post | $1.49 | $1.49 | $1.19 | $0.79 |
@@ -30,7 +49,7 @@ USD on December 21, 2026, per 1,000 results. Bronze, Silver and Gold are the pri
 
 Notes on charges:
 
-- Facebook Posts Scraper and Facebook Posts Search add $0.15 (Free) to $0.12 (Gold) per 1,000 comments, only when you turn on each post's comments.
+- Facebook Posts Scraper and Facebook Posts Search add $0.15 (Free) to $0.12 (Business) per 1,000 comments, only when you turn on each post's comments.
 - Date windows, transcripts and Marketplace listing details are included in the result price.
 - Results left out by a filter are not charged. An input an Actor can't run stops before anything is charged, with a message that names the field.
 

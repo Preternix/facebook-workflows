@@ -1,5 +1,7 @@
 # Switch from Apify Facebook Marketplace Scraper
 
+**At least 8x cheaper than `apify/facebook-marketplace-scraper`: $0.29 against $5.00 per 1,000 on Starter. $0 start fee. No Facebook login or cookies.**
+
 [Facebook Marketplace Scraper](https://apify.com/deepmine/facebook-marketplace-scraper) reads the input of [`apify/facebook-marketplace-scraper`](https://apify.com/apify/facebook-marketplace-scraper) with the same field names, so a saved input runs after you change only the Actor ID. Coming from Curious Coder's Marketplace Actor? See [that guide](from-curious-coder-marketplace.md).
 
 ## Change the Actor ID
@@ -55,13 +57,13 @@ Rows carry Apify's camel case listing fields, including `id`, `listingUrl`, `ite
 
 ## Prices
 
-USD per 1,000 listings, December 21, 2026. Bronze, Silver and Gold are the price tiers of the Apify Starter, Scale and Business plans.
+USD per 1,000 listings, December 22, 2026.
 
-| Tier | Facebook Marketplace Scraper (Preternix), details included | Apify Facebook Marketplace Scraper | Apify listing details add-on |
+| Plan | Facebook Marketplace Scraper (Preternix), details included | Apify Facebook Marketplace Scraper | Apify listing details add-on |
 | --- | ---: | ---: | ---: |
 | Free | $0.29 | $6.20 | $6.20 |
-| Bronze | $0.29 | $5.00 | $5.00 |
-| Silver | $0.29 | $3.80 | $3.80 |
-| Gold | $0.29 | $2.60 | $2.60 |
+| Starter | $0.29 | $5.00 | $5.00 |
+| Scale | $0.29 | $3.80 | $3.80 |
+| Business | $0.29 | $2.60 | $2.60 |
 
-Neither Actor has a start charge. Example: 1,000 listings with details on the Free tier cost $12.40 on Apify and $0.29 here.
+Neither Actor has a start charge. Example: 1,000 listings with details on the Free plan cost $12.40 on Apify and $0.29 here.
