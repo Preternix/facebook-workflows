@@ -48,7 +48,7 @@ Rows carry the field names of Apify's page rows, including `pageId`, `pageUrl`, 
 
 ## Prices
 
-USD per 1,000 pages, December 22, 2026.
+USD per 1,000 pages, December 24, 2026.
 
 | Plan | Facebook Pages Scraper (Preternix) | Apify Facebook Pages Scraper |
 | --- | ---: | ---: |

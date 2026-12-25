@@ -45,7 +45,7 @@ Rows carry the field names of Apify's comment rows, including `commentId`, `comm
 
 ## Prices
 
-USD per 1,000 comments, December 22, 2026.
+USD per 1,000 comments, December 24, 2026.
 
 | Plan | Facebook Comments Scraper (Preternix) | Apify Facebook Comments Scraper | Apify date filter add-on |
 | --- | ---: | ---: | ---: |

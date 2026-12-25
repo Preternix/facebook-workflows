@@ -1,6 +1,6 @@
 # Switch from Apify Facebook Posts Scraper
 
-**At least 4x cheaper than `apify/facebook-posts-scraper`: $0.69 against $4.00 per 1,000 on Starter. $0 start fee. No Facebook login or cookies.**
+**At least 5x cheaper than `apify/facebook-posts-scraper`: $0.45 against $4.00 per 1,000 on Starter. $0 start fee. No Facebook login or cookies.**
 
 [Facebook Posts Scraper](https://apify.com/deepmine/facebook-posts-scraper) reads the input of [`apify/facebook-posts-scraper`](https://apify.com/apify/facebook-posts-scraper) with the same field names and the same meaning, so a saved input runs after you change only the Actor ID.
 
@@ -58,13 +58,13 @@ Rows carry the field names of Apify's posts rows, including `postId`, `url`, `ti
 
 ## Prices
 
-USD per 1,000 posts, December 22, 2026.
+USD per 1,000 posts, December 24, 2026.
 
 | Plan | Facebook Posts Scraper (Preternix) | Apify Facebook Posts Scraper | Apify date filter add-on |
 | --- | ---: | ---: | ---: |
-| Free | $0.69 | $5.00 | $2.00 |
-| Starter | $0.69 | $4.00 | $1.00 |
-| Scale | $0.59 | $2.50 | $0.80 |
-| Business | $0.49 | $2.00 | $0.60 |
+| Free | $0.45 | $5.00 | $2.00 |
+| Starter | $0.45 | $4.00 | $1.00 |
+| Scale | $0.40 | $2.50 | $0.80 |
+| Business | $0.34 | $2.00 | $0.60 |
 
-Apify also lists a start charge of $0.001 per run. The Preternix Actor has no start charge and no date filter charge; comments, when you turn them on, are $0.15 (Free) to $0.12 (Business) per 1,000. Example: 1,000 posts with a date window on the Free plan cost $7.00 on Apify and $0.69 here.
+Apify also lists a start charge of $0.001 per run. The Preternix Actor has no start charge and no date filter charge; comments, when you turn them on, are $0.15 (Free) to $0.12 (Business) per 1,000. Example: 1,000 posts with a date window on the Free plan cost $7.00 on Apify and $0.45 here.

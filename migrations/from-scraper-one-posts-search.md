@@ -1,6 +1,6 @@
 # Switch from scraper_one Facebook Posts Search
 
-**At least 4x cheaper than `scraper_one/facebook-posts-search` with Facebook Posts Scraper: $0.69 against $3.50 per 1,000 on Starter. $0 start fee. No Facebook login or cookies.**
+**At least 5x cheaper than `scraper_one/facebook-posts-search` with Facebook Posts Scraper: $0.45 against $3.50 per 1,000 on Starter. $0 start fee. No Facebook login or cookies.**
 
 Two Preternix Actors search Facebook posts by keyword. [Facebook Posts Search](https://apify.com/deepmine/facebook-posts-search) is built for keyword searches; convert your saved input once with the local converter. [Facebook Posts Scraper](https://apify.com/deepmine/facebook-posts-scraper) reads the input of [`scraper_one/facebook-posts-search`](https://apify.com/scraper_one/facebook-posts-search) unchanged. Both return the same post rows, and Facebook Posts Scraper has the lower price.
 
@@ -67,13 +67,13 @@ Rows have `postId`, `url`, `time`, `text`, `pageName`, `likes`, `comments`, `sha
 
 ## Prices
 
-USD per 1,000 posts, December 22, 2026.
+USD per 1,000 posts, December 24, 2026.
 
 | Plan | Facebook Posts Search (Preternix) | Facebook Posts Scraper (Preternix) | scraper_one Facebook Posts Search |
 | --- | ---: | ---: | ---: |
-| Free | $1.49 | $0.69 | $5.00 |
-| Starter | $1.49 | $0.69 | $3.50 |
-| Scale | $1.19 | $0.59 | $3.00 |
-| Business | $0.79 | $0.49 | $2.00 |
+| Free | $1.49 | $0.45 | $5.00 |
+| Starter | $1.49 | $0.45 | $3.50 |
+| Scale | $1.19 | $0.40 | $3.00 |
+| Business | $0.79 | $0.34 | $2.00 |
 
 scraper_one also lists a start charge of $0.00005 per run. Example: 5,000 posts on the Scale plan cost $15.00 on scraper_one, $5.95 on Facebook Posts Search and $2.95 on Facebook Posts Scraper.

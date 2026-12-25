@@ -71,7 +71,7 @@ Not read, and named in the run log when present: `url`, `search`, `searchKeyword
 
 ## Prices
 
-USD per 1,000 group posts, December 22, 2026.
+USD per 1,000 group posts, December 24, 2026.
 
 | Plan | Facebook Groups Scraper (Preternix) | Apify Facebook Groups Scraper | Apify date filter add-on | memo23 Public Group Posts |
 | --- | ---: | ---: | ---: | ---: |

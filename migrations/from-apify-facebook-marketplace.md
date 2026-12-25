@@ -57,7 +57,7 @@ Rows carry Apify's camel case listing fields, including `id`, `listingUrl`, `ite
 
 ## Prices
 
-USD per 1,000 listings, December 22, 2026.
+USD per 1,000 listings, December 24, 2026.
 
 | Plan | Facebook Marketplace Scraper (Preternix), details included | Apify Facebook Marketplace Scraper | Apify listing details add-on |
 | --- | ---: | ---: | ---: |

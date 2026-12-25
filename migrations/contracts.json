@@ -1,12 +1,12 @@
 {
   "note": "For each Preternix Facebook Actor: its input schema, its prices, and per other Actor the field names of that Actor's input it reads that are not on its own form (dropIn), so that Actor's saved JSON runs unchanged. refusedAtZero lists the other Actor's options that stop a run before anything is read or charged, notRead the ones that are dropped with a note in the run log, and noEffect the ones that are accepted but change nothing. The tests check every guide example against this file.",
-  "checked": "2026-12-22",
+  "checked": "2026-12-24",
   "actors": {
     "deepmine/facebook-posts-scraper": {
       "title": "Facebook Posts Scraper",
       "schema": "../schemas/facebook-posts-scraper.json",
       "chargedPer": "Post",
-      "prices": {"Free": 0.69, "Bronze": 0.69, "Silver": 0.59, "Gold": 0.49, "Platinum": 0.49, "Diamond": 0.49},
+      "prices": {"Free": 0.45, "Bronze": 0.45, "Silver": 0.40, "Gold": 0.34, "Platinum": 0.34, "Diamond": 0.34},
       "addOns": {"comment": {"Free": 0.15, "Bronze": 0.15, "Silver": 0.13, "Gold": 0.12}},
       "dropIn": {
         "apify/facebook-posts-scraper": [],
@@ -93,7 +93,7 @@
       "title": "Facebook Reels Scraper",
       "schema": "../schemas/facebook-reels-scraper.json",
       "chargedPer": "Reel",
-      "prices": {"Free": 1.19, "Bronze": 1.19, "Silver": 0.95, "Gold": 0.79, "Platinum": 0.79, "Diamond": 0.79},
+      "prices": {"Free": 0.35, "Bronze": 0.33, "Silver": 0.30, "Gold": 0.25, "Platinum": 0.25, "Diamond": 0.25},
       "dropIn": {
         "apify/facebook-reels-scraper": []
       },

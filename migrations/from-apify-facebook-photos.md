@@ -39,7 +39,7 @@ Rows carry these field names of Apify's photo rows: `id`, `url`, `image`, `width
 
 ## Prices
 
-USD per 1,000 photos, December 22, 2026.
+USD per 1,000 photos, December 24, 2026.
 
 | Plan | Facebook Photos Scraper (Preternix) | Apify Facebook Photos Scraper |
 | --- | ---: | ---: |

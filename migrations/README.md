@@ -41,4 +41,4 @@ Run options such as `maxTotalChargeUsd` are set on the API call, not in the inpu
 
 Every JSON example in these guides is checked by the [test suite](../tests/). Each one passes Apify's own input validator against the Actor's input schema in [schemas](../schemas/), the same check Apify runs before a run starts. An input shown as running unchanged may use only its own field names that the Preternix Actor reads, listed per Actor in [contracts.json](contracts.json). An input written with Preternix field names may use only the Actor's own fields. Each converted example is the converters' real output for the input above it.
 
-Prices in the guides are the Apify Store prices on December 22, 2026. Check each Actor's **Pricing** tab before you rely on a number.
+Prices in the guides are the Apify Store prices on December 24, 2026. Check each Actor's **Pricing** tab before you rely on a number.

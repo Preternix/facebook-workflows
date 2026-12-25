@@ -110,7 +110,7 @@ Field names differ from Curious Coder's rows. Each row has `id`, `listingUrl`, `
 
 ## Prices
 
-USD per 1,000 listings, December 22, 2026.
+USD per 1,000 listings, December 24, 2026.
 
 | Plan | Facebook Marketplace Scraper (Preternix), details included | Curious Coder listing | Curious Coder full details |
 | --- | ---: | ---: | ---: |

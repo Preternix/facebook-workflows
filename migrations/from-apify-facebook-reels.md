@@ -1,6 +1,6 @@
 # Switch from Apify Facebook Reels Scraper
 
-**At least 4x cheaper than `apify/facebook-reels-scraper`: $1.19 against $5.00 per 1,000 on Starter. $0 start fee. No Facebook login or cookies.**
+**At least 12x cheaper than `apify/facebook-reels-scraper`: $0.33 against $5.00 per 1,000 on Starter. $0 start fee. No Facebook login or cookies.**
 
 [Facebook Reels Scraper](https://apify.com/deepmine/facebook-reels-scraper) reads the input of [`apify/facebook-reels-scraper`](https://apify.com/apify/facebook-reels-scraper) with the same field names, so a saved input runs after you change only the Actor ID.
 
@@ -41,13 +41,13 @@ Rows carry the field names of Apify's reel rows, including `id`, `url`, `faceboo
 
 ## Prices
 
-USD per 1,000 reels, December 22, 2026.
+USD per 1,000 reels, December 24, 2026.
 
 | Plan | Facebook Reels Scraper (Preternix) | Apify Facebook Reels Scraper |
 | --- | ---: | ---: |
-| Free | $1.19 | $5.00 |
-| Starter | $1.19 | $5.00 |
-| Scale | $0.95 | $4.09 |
-| Business | $0.79 | $3.16 |
+| Free | $0.35 | $5.00 |
+| Starter | $0.33 | $5.00 |
+| Scale | $0.30 | $4.09 |
+| Business | $0.25 | $3.16 |
 
-Neither Actor has a start charge, and transcripts are included. Example: 2,000 reels on the Starter plan cost $10.00 on Apify and $2.38 here.
+Neither Actor has a start charge, and transcripts are included. Example: 2,000 reels on the Starter plan cost $10.00 on Apify and $0.66 here.
