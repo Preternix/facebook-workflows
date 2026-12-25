@@ -128,12 +128,26 @@ def apify_calls(workflow):
     return [n for n in workflow["nodes"] if "api.apify.com" in str(n["parameters"].get("url", ""))]
 
 
+PASTE = re.compile(r"```json\n(\{\n  \"(?:nodes|mcpServers)\".*?)```", re.S)  # blocks to paste into n8n and MCP clients
+
+
 class Payloads(unittest.TestCase):
     def test_every_json_block_is_marked(self):
         for path in MARKDOWN:
             text = path.read_text(encoding="utf-8")
             with self.subTest(path=path.name):
-                self.assertEqual(text.count("```json"), len(MARKER.findall(text)))
+                self.assertEqual(text.count("```json") - len(PASTE.findall(text)), len(MARKER.findall(text)))
+
+    def test_paste_blocks_run_the_example_input(self):
+        """The n8n node and the Make settings of the README send examples/inputs/facebook-posts-scraper.json."""
+        text = (ROOT / "README.md").read_text(encoding="utf-8")
+        example = json.loads((ROOT / "examples" / "inputs" / "facebook-posts-scraper.json").read_text(encoding="utf-8"))
+        node = json.loads(PASTE.search(text).group(1))["nodes"][0]
+        make = dict(re.findall(r"^\| ([\w ]+) \| `(.+)` \|$", text, re.M))
+        self.assertEqual(json.loads(node["parameters"]["jsonBody"]), example)
+        self.assertEqual(json.loads(make["Request content"]), example)
+        self.assertEqual(make["URL"], node["parameters"]["url"])
+        self.assertNotIn("credentials", node)
 
     def test_marked_payloads_match_the_contracts(self):
         claims = set()
@@ -252,7 +266,7 @@ class Prices(unittest.TestCase):
 
     def test_readme_opening_table_matches_the_contracts(self):
         """The side-by-side table at the top: both prices, and the smallest gap over the four plans, rounded down."""
-        text = (ROOT / "README.md").read_text(encoding="utf-8").split("\n## ")[0]
+        text = (ROOT / "README.md").read_text(encoding="utf-8").split("\n### ")[0]
         rows = re.findall(r"^\| [^|]+ \| `([^`]+)` \| \[`([^`]+)`\]\([^)]+\) \| \$([\d.]+) to \*\*\$([\d.]+)\*\* \| \$([\d.]+) to \*\*\$([\d.]+)\*\* \| \*\*(\d+)x\*\* \|", text, re.M)
         self.assertEqual(len(rows), 7)
         gaps = []

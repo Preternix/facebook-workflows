@@ -1,5 +1,7 @@
 # Facebook Workflows
 
+## Switch from Apify's Facebook Actors in 10 seconds
+
 **5x to 12x cheaper than Apify's own Facebook Actors. $0 start fee. No Facebook login or cookies.** Change one Actor ID and keep your saved input.
 
 ```diff
@@ -29,6 +31,19 @@ Collect public Facebook posts, comments, pages, group posts, Marketplace listing
 - [Verify locally](#verify-locally)
 
 You need an Apify account to run the Actors. More than 100,000 rows a month? Write to enterprise@preternix.com.
+
+### Switch from Curious Coder in 10 seconds
+
+Change the Actor ID the same way. The last column says what happens to a saved input.
+
+<!-- price-sync: ignore -->
+| Job | You use today | Change to | Starter | Business | Cheaper | Your input |
+| --- | --- | --- | ---: | ---: | ---: | --- |
+| Meta Ad Library ads | `apify/facebook-ads-scraper` | [`deepmine/meta-ad-library`](https://apify.com/deepmine/meta-ad-library) | $5.00 to **$0.13** | $3.40 to **$0.10** | **34x** | `startUrls`, `resultsLimit` and `activeStatus` keep their names |
+| Facebook Marketplace listings | `curious_coder/facebook-marketplace` | [`deepmine/facebook-marketplace-scraper`](https://apify.com/deepmine/facebook-marketplace-scraper) | $0.50 to **$0.29** | $0.50 to **$0.29** | **1.7x** | `urls`, `searchKeyword`, `location` and price filters are read as they are |
+| Meta Ad Library ads | `curious_coder/facebook-ads-library-scraper` | [`deepmine/meta-ad-library`](https://apify.com/deepmine/meta-ad-library) | $0.75 to **$0.13** | $0.75 to **$0.10** | **5x** | `urls`, `count` and `limitPerSource` are read as they are |
+
+USD per 1,000 results, Apify Store list prices checked December 24, 2026. "Cheaper" is the smallest gap over the Free, Starter, Scale and Business plans, rounded down. Start fees and add-ons of the other Actors are left out. Compare a small run with the columns your code reads before you move a schedule.
 
 ## Choose an Actor
 
@@ -75,11 +90,12 @@ The scripts need Python 3.9 or newer, Node.js 18 or newer, or curl, and no packa
 The same call with the official clients:
 
 ```python
+import os
 from decimal import Decimal
 
 from apify_client import ApifyClient
 
-client = ApifyClient(token)
+client = ApifyClient(os.environ["APIFY_TOKEN"])
 run = client.actor("deepmine/facebook-marketplace-scraper").call(
     run_input={"searchKeyword": "road bike", "location": "Austin, TX", "resultsLimit": 30},
     max_total_charge_usd=Decimal("0.10"),
@@ -102,6 +118,73 @@ const { items } = await client.dataset(run.defaultDatasetId).listItems();
 ```
 
 From an AI assistant, ask in plain words after you [connect MCP](#connect-an-ai-assistant), for example: "Find 20 road bikes under $800 on Facebook Marketplace in Austin, TX, with links. Cap the run at $0.05."
+
+### n8n, Make, Claude and Cursor
+
+The Facebook Posts input from [examples/inputs](examples/inputs/facebook-posts-scraper.json), with the same $0.10 cap.
+
+**n8n** (copy the block, click the canvas, press Ctrl+V)
+
+```json
+{
+  "nodes": [
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/XGivOUAkUfVQgA5h9/run-sync-get-dataset-items?maxTotalChargeUsd=0.10",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBearerAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\"startUrls\":[{\"url\":\"https://www.facebook.com/humansofnewyork\"}],\"resultsLimit\":10,\"onlyPostsNewerThan\":\"14 days\"}",
+        "options": {
+          "timeout": 310000
+        }
+      },
+      "id": "7b09a60f-ddb8-5239-bf6b-b17458c4c27c",
+      "name": "Facebook Posts Scraper",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        0,
+        0
+      ]
+    }
+  ],
+  "connections": {}
+}
+```
+
+Open the node and create a **Bearer Auth** credential with your Apify token. Every result row becomes one n8n item.
+
+**Make** (add the **HTTP** app, module **Make a request**)
+
+| Setting | Value |
+| --- | --- |
+| URL | `https://api.apify.com/v2/acts/XGivOUAkUfVQgA5h9/run-sync-get-dataset-items?maxTotalChargeUsd=0.10` |
+| Method | `POST` |
+| Header | Name `Authorization`, value `Bearer YOUR_APIFY_TOKEN` |
+| Body type | `Raw`, content type `JSON (application/json)` |
+| Request content | `{"startUrls":[{"url":"https://www.facebook.com/humansofnewyork"}],"resultsLimit":10,"onlyPostsNewerThan":"14 days"}` |
+| Parse response | `Yes` |
+| Timeout | `300` |
+
+Add an **Iterator** on `Data` to get one bundle per row. The n8n node and the Make module wait up to 5 minutes. For longer runs, start the run with `/runs` and read its dataset when it has finished.
+
+**Claude, Cursor and other MCP clients** (sign in to Apify when asked)
+
+```json
+{
+  "mcpServers": {
+    "apify-facebook-posts-scraper": {
+      "type": "http",
+      "url": "https://mcp.apify.com/?tools=call-actor,deepmine/facebook-posts-scraper"
+    }
+  }
+}
+```
+
+`call-actor` is the tool that accepts a spend cap, so ask your assistant to cap the run at $0.10.
 
 ## Switch from another Facebook Actor
 
