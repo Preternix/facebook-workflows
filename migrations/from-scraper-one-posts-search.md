@@ -76,4 +76,4 @@ USD per 1,000 posts, December 24, 2026.
 | Scale | $1.19 | $0.40 | $3.00 |
 | Business | $0.79 | $0.34 | $2.00 |
 
-scraper_one also lists a start charge of $0.00005 per run. Example: 5,000 posts on the Scale plan cost $15.00 on scraper_one, $5.95 on Facebook Posts Search and $2.95 on Facebook Posts Scraper.
+scraper_one also lists a start charge of $0.00005 per run. Example: 5,000 posts on the Scale plan cost $15.00 on scraper_one, $5.95 on Facebook Posts Search and $2.00 on Facebook Posts Scraper.
